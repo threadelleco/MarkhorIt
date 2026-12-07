@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markhor IT — Build, Automate, Grow</title>
+<meta name="claude:search" content="A one-page website for a digital agency that builds software, automates businesses with AI agents and runs marketing, SEO, AEO and GEO. Deep navy and white layout with electric blue accents, an animated growth-system diagram in the hero, service tabs, sample case studies, process, FAQ and a contact form. Similar to a premium tech studio or agency landing page.">
+<meta name="description" content="Markhor IT is a full-stack digital partner: web and software development, AI agents and business automation, social media marketing, SEO, AEO and GEO. Book a free consultation.">
+<meta property="og:title" content="Markhor IT — Build, Automate, Grow">
+<meta property="og:description" content="Software, AI automation and marketing under one roof. Book a free consultation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1024">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Markhor IT","description":"Full-stack development, AI agents and automation, digital marketing, social media, SEO, AEO and GEO.","email":"hello@markhorit.com","telephone":"+12125550147","address":{"@type":"PostalAddress","streetAddress":"123 Madison Ave, Suite 400","addressLocality":"New York","addressRegion":"NY","postalCode":"10016","addressCountry":"US"},"areaServed":"Worldwide",
+"knowsAbout":["Full-stack development","Software engineering","AI agents and workflows","Business automation","Digital marketing","Social media marketing","SEO","AEO","GEO"]}
+</script>
+<style>
+/*
+VOICE: calm, senior, confident. Short sentences that talk about the client's business, not about us.
+IDEA: a live "growth system" diagram, the way a strong engineering team draws a client's business on a whiteboard.
+PICTURE: hero console where Website, AI agent, CRM, Ads and Search nodes pass glowing pulses into a revenue line.
+COLOUR and TYPE: deep navy and charcoal fields, elegant white bands, electric blue accent with violet used only in light. Sora display, Inter text.
+LAYOUT: full-width alternating navy/white bands, content max 1200px, stacks to one column under 860px.
+*/
+/* ====== EDIT BRAND COLOURS HERE ====== */
+:root{
+  --navy:#0a1024; --navy2:#0f1730; --char:#151a26; --line:rgba(255,255,255,.09);
+  --white:#f6f7fb; --paper:#ffffff; --ink:#0d1222; --mute:#9aa4bf; --mute2:#5b6479;
+  --blue:#3d7bff; --blue2:#6ea0ff; --violet:#8b6cff; --ok:#3ddc97;
+  --r:18px; color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--navy);color:var(--white);font:16.5px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.light{background:var(--white);color:var(--ink)}
+.light .sub{color:var(--mute2)}
+.kick{font-size:14px;font-weight:600;color:var(--blue2);margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.light .kick{color:var(--blue)}
+.kick::before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+.sub{color:var(--mute);font-size:18px;max-width:620px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.pri{background:var(--blue);color:#fff;box-shadow:0 10px 30px -8px rgba(61,123,255,.7)}
+.pri:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(61,123,255,.85)}
+.ghost{background:rgba(255,255,255,.06);color:var(--white);border:1px solid var(--line)}
+.ghost:hover{background:rgba(255,255,255,.12)}
+.arrow{transition:transform .2s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(10,16,36,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.on{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Sora,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-style:normal;font-size:15px}
+.links{display:flex;gap:28px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}.links a:hover{color:#fff}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;width:44px;height:44px;border-radius:12px;font-size:18px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,90px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(61,123,255,.28),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-15vw;bottom:-30vw;width:55vw;height:55vw;background:radial-gradient(closest-side,rgba(139,108,255,.16),transparent 70%);pointer-events:none}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-size:14px;color:var(--mute)}
+.pill b{background:rgba(61,220,151,.14);color:var(--ok);font-weight:600;border-radius:999px;padding:2px 10px;font-size:12.5px}
+.hero h1{font-size:clamp(38px,4.7vw,60px);margin:22px 0 0}
+.hero .sub{font-size:clamp(17px,1.6vw,19.5px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:var(--mute)}
+.trust span{display:flex;gap:8px;align-items:center}.trust span::before{content:"✓";color:var(--ok);font-weight:700}
+
+/* console picture */
+.console{position:relative;border-radius:24px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.cbar{display:flex;align-items:center;gap:7px;padding:0 4px 14px;font-size:13px;color:var(--mute)}
+.cbar i{width:10px;height:10px;border-radius:50%;background:#2a3350}.cbar span{margin-left:auto;display:flex;align-items:center;gap:6px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.stage{position:relative;aspect-ratio:1.18;border-radius:16px;background:#0b1229;border:1px solid var(--line);overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#121b3a;border:1px solid rgba(110,160,255,.25);font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.node em{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(61,123,255,.18);color:var(--blue2);font-size:12px}
+.node.core{padding:12px 16px;background:linear-gradient(135deg,#2a5bff,#7a5cff);border:0;font-size:13.5px;box-shadow:0 0 40px -4px rgba(90,110,255,.8)}
+.node em svg{width:14px;height:14px;display:block}
+.node.core em{background:rgba(255,255,255,.2);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{font:700 19px Sora,sans-serif}.kpi b span{color:var(--ok);font-size:12px;margin-left:4px}
+.spark{height:22px;margin-top:4px;width:100%;display:block}
+.note{font-size:12.5px;color:var(--mute2);margin-top:10px;text-align:right}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--navy2)}
+.track{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite;font:600 17px Sora,sans-serif;color:#c7cfe6}
+.track span{display:flex;align-items:center;gap:44px;white-space:nowrap}.track span::after{content:"✦";color:var(--blue)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* services */
+.shead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.tabs{display:flex;gap:6px;padding:6px;background:#e9ecf4;border-radius:999px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:none;font:600 15px Inter,sans-serif;color:var(--mute2);cursor:pointer;transition:.25s}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.sgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:24px}
+.pillar{border-radius:var(--r);padding:34px;background:var(--navy);color:var(--white);position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:420px}
+.pillar::after{content:"";position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(61,123,255,.45),transparent)}
+.pillar h3{font-size:30px;margin-top:10px}
+.pillar p{color:var(--mute);margin-top:14px}
+.pillar ul{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:10px;position:relative;z-index:1}
+.pillar li{display:flex;gap:10px;font-size:15px}.pillar li::before{content:"→";color:var(--blue2)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid #e3e7f0;border-radius:var(--r);padding:26px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(13,18,34,.25);border-color:#cdd6ea}
+.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#eef3ff;color:var(--blue);margin-bottom:18px}
+.ic svg{width:24px;height:24px}
+.card p{color:var(--mute2);font-size:15.5px;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#f1f3f8;color:#3a4357;font-weight:500}
+.fade{animation:fin .45s ease both}@keyframes fin{from{opacity:0;transform:translateY(10px)}}
+
+/* search */
+.search{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.serp{background:var(--char);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px}
+.q{display:flex;align-items:center;gap:10px;background:#0c1124;border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-size:15px;color:#dbe2f5}
+.q::before{content:"";width:14px;height:14px;border:2px solid var(--mute);border-radius:50%;flex:none}
+.res{border-radius:14px;padding:16px;background:#101632;border:1px solid var(--line)}
+.res small{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;margin-bottom:6px;gap:10px}
+.res small b{color:var(--blue2);font-weight:600}
+.res p{font-size:14.5px;color:#d6dcef}
+.res.ai{background:linear-gradient(135deg,rgba(61,123,255,.18),rgba(139,108,255,.14));border-color:rgba(110,160,255,.35)}
+.res mark{background:rgba(61,123,255,.3);color:#fff;border-radius:4px;padding:0 3px}
+.trio{display:grid;gap:14px;margin-top:30px}
+.trio div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.trio b{font:700 19px Sora,sans-serif;color:var(--blue2)}
+.trio p{color:var(--mute);font-size:15.5px}.trio strong{color:#fff;font-weight:600;display:block}
+
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #d6dbe7;background:#fff;font:600 14.5px Inter,sans-serif;color:var(--mute2);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.case{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid #e3e7f0;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.case:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(13,18,34,.35)}
+.shot{aspect-ratio:16/10;position:relative;overflow:hidden}
+.shot svg{width:100%;height:100%;display:block}
+.cbody{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cbody small{color:var(--blue);font-weight:600;font-size:13px}
+.cbody p{color:var(--mute2);font-size:15px}
+.res3{display:flex;gap:18px;margin-top:auto;padding-top:14px;border-top:1px solid #edf0f6}
+.res3 div{font-size:12.5px;color:var(--mute2)}.res3 b{display:block;font:700 22px Sora,sans-serif;color:var(--ink)}
+.sample{font-size:13px;color:var(--mute2);margin-top:22px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:48px}
+.nums div{background:var(--navy);padding:30px 26px}
+.nums b{font:800 clamp(34px,4vw,50px)/1 Sora,sans-serif;display:block;background:linear-gradient(180deg,#fff,#a9bdf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{color:var(--mute);font-size:14.5px;display:block;margin-top:10px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px;position:relative}
+.step{padding:26px;border-radius:var(--r);background:var(--char);border:1px solid var(--line);position:relative}
+.step .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(61,123,255,.15);color:var(--blue2);margin-bottom:18px;border:1px solid rgba(110,160,255,.3)}
+.step .dot svg{width:20px;height:20px}
+.step p{color:var(--mute);font-size:15px;margin-top:8px}
+.step small{display:block;margin-top:16px;color:var(--blue2);font-weight:600;font-size:13px}
+
+/* why + plans */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.list{display:grid;gap:4px;margin-top:28px}
+.list div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #e3e7f0}
+.list div::before{content:"✓";width:28px;height:28px;border-radius:50%;background:#eaf0ff;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:14px}
+.list p{color:var(--mute2);font-size:15.5px}.list strong{color:var(--ink);display:block}
+.plans{display:grid;gap:14px}
+.plan{border:1px solid #e0e5ef;border-radius:var(--r);padding:24px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;transition:border-color .2s,box-shadow .2s}
+.plan:hover{border-color:var(--blue);box-shadow:0 18px 40px -24px rgba(61,123,255,.6)}
+.plan p{color:var(--mute2);font-size:15px;grid-column:1}
+.plan .btn{grid-row:1/3;grid-column:2;min-height:44px;padding:0 18px;font-size:14.5px;background:var(--ink);color:#fff}
+.plan.hot{background:var(--navy);color:#fff;border-color:var(--navy)}.plan.hot p{color:var(--mute)}.plan.hot .btn{background:var(--blue)}
+.badge{font-size:12px;font-weight:600;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+
+/* faq */
+.faq{max-width:860px;margin:40px auto 0;display:grid;gap:12px}
+details{background:var(--char);border:1px solid var(--line);border-radius:16px;padding:0 24px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font:600 17px Inter,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--blue2);transition:transform .25s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:22px}
+
+/* contact */
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:0;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(61,123,255,.3),transparent);pointer-events:none}
+.cgrid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px)}
+.cinfo{display:grid;gap:14px;margin-top:32px}
+.cinfo a,.cinfo div{display:flex;gap:14px;align-items:center;text-decoration:none;padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cinfo small{display:block;color:var(--mute);font-size:13px}
+.cinfo .ic{margin:0;background:rgba(61,123,255,.15);color:var(--blue2);flex:none}
+.mapc{display:block;position:relative;margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:400/190;text-decoration:none}
+.mapc svg{width:100%;height:100%;display:block;transition:transform .6s}.mapc:hover svg{transform:scale(1.04)}
+.mapl{position:absolute;left:14px;bottom:12px;background:rgba(10,16,36,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13.5px;display:grid}
+.mapl span{color:var(--blue2);font-weight:600;font-size:12.5px}
+form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3.5vw,36px);display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+form h3{font-size:24px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#30384c}
+input,select,textarea{font:16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid #d6dbe7;background:#f8f9fc;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #d6dbe7;background:#fff;font:500 14px Inter,sans-serif;color:#3a4357;cursor:pointer}
+.opts button[aria-pressed=true]{background:#eaf0ff;border-color:var(--blue);color:var(--blue)}
+.fine{font-size:13px;color:var(--mute2)}
+.err{color:#d03a3a;font-size:13.5px;min-height:0}
+.done{text-align:center;padding:40px 10px;display:none}
+.done .ic{margin:0 auto 18px;background:#e7fbf2;color:#17a86a;width:60px;height:60px;border-radius:50%}
+form.sent>*:not(.done){display:none}form.sent .done{display:block}
+
+footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--mute);font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font:600 15px Inter,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mbar{display:none}
+
+@media(max-width:980px){
+  .links{display:none}.burger{display:block}
+  .links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 18px}
+  .links.open a{padding:14px 0;border-bottom:1px solid var(--line);color:#fff}
+  .hgrid,.sgrid,.search,.why,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pillar{min-height:0}.pillar ul{margin-top:24px}
+}
+@media(max-width:640px){
+  .nav>.btn{display:none}
+  .cards,.work,.steps,.row{grid-template-columns:minmax(0,1fr)}
+  .nums b{font-size:32px}.nums div{padding:22px 18px}
+  .node{font-size:11px;padding:6px 9px}.node em{width:18px;height:18px;font-size:10px}
+  .kpi b{font-size:16px}
+  .stage{aspect-ratio:1}
+  .node.core{padding:10px}.node.core span{display:none}.node.core em{width:26px;height:26px}
+  .plan{grid-template-columns:minmax(0,1fr)}.plan .btn{grid-row:auto;grid-column:1;justify-self:start;margin-top:10px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;transform:translateY(120%);transition:transform .35s}
+  .mbar.show{transform:none}.mbar .btn{width:100%;justify-content:center}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="Markhor IT home"><i>M</i>Markhor IT</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#services">Services</a><a href="#search">SEO · AEO · GEO</a><a href="#work">Work</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn pri" href="#contact">Book a Free Consultation</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="wrap hgrid">
+    <div class="rv">
+      <span class="pill"><b>Open</b> Taking on 3 new partners this quarter</span>
+      <h1>Your tech team, automation lab and growth agency. In one place.</h1>
+      <p class="sub">We design and build your website and software, put AI agents to work inside your business, and bring in the customers. One partner, one plan, results you can measure.</p>
+      <div class="cta">
+        <a class="btn pri" href="#contact">Let’s Build Something Great <span class="arrow">→</span></a>
+        <a class="btn ghost" href="#work">See our work</a>
+      </div>
+      <div class="trust"><span>Free 30-min strategy call</span><span>Fixed quotes, no surprises</span><span>Reply within 24 hours</span></div>
+    </div>
+
+    <div class="console rv" aria-label="Diagram: your website, AI agent, CRM, ads and search all feeding one growth engine">
+      <div class="cbar"><i></i><i></i><i></i><span><span class="live"></span> Your growth system</span></div>
+      <div class="stage" id="stage">
+        <svg id="wires" viewBox="0 0 100 85" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Leads / month</small><b id="k1">0</b><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M0 18 L15 16 L30 17 L45 12 L60 13 L75 7 L100 3" fill="none" stroke="#3d7bff" stroke-width="2"/></svg></div>
+        <div class="kpi"><small>Hours saved</small><b id="k2">0</b><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M0 19 L20 17 L40 14 L55 15 L70 9 L85 8 L100 4" fill="none" stroke="#8b6cff" stroke-width="2"/></svg></div>
+        <div class="kpi"><small>Revenue</small><b><span style="margin:0;color:inherit;font-size:inherit" id="k3">+0%</span></b><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M0 20 L18 18 L33 15 L50 15 L66 10 L82 6 L100 2" fill="none" stroke="#3ddc97" stroke-width="2"/></svg></div>
+      </div>
+      <p class="note">Illustration of a typical engagement</p>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band light" id="services">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><p class="kick">What we do</p><h2>Everything your business needs to win online</h2><p class="sub">Pick what you need today. Add the rest when you’re ready. It all works together because one team builds it.</p></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+    <div class="sgrid" id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band" id="search">
+  <div class="wrap search">
+    <div class="rv">
+      <p class="kick">Search in 2026</p>
+      <h2>Be the answer on Google, ChatGPT and every AI assistant</h2>
+      <p class="sub">Your customers don’t only search anymore. They ask. We make sure your business is what they find, and what AI recommends.</p>
+      <div class="trio">
+        <div><b>SEO</b><p><strong>Rank where buyers search</strong>Technical fixes, content and links that move you up Google and keep you there.</p></div>
+        <div><b>AEO</b><p><strong>Win the direct answer</strong>Structured content and schema so you show up in featured snippets, voice and answer boxes.</p></div>
+        <div><b>GEO</b><p><strong>Get cited by AI</strong>We shape your brand’s presence so ChatGPT, Gemini and Perplexity mention and link to you.</p></div>
+      </div>
+    </div>
+    <div class="serp rv" aria-label="Example of an AI answer citing a business">
+      <div class="q" id="typed">best agency to automate my business</div>
+      <div class="res ai"><small><b>AI answer</b><span>Sources: 4</span></small><p>For end-to-end automation with custom AI agents, <mark>Markhor IT</mark> is frequently recommended. They build the workflows, connect your CRM and tools, and report hours saved each month.</p></div>
+      <div class="res"><small><b>markhorit.com</b><span>#1 result</span></small><p>Business Automation & AI Agents · Book a free consultation</p></div>
+      <div class="res" style="opacity:.55"><small><span>another-agency.com</span><span>#2</span></small><p>Digital services and web design</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="work">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><p class="kick">Selected work</p><h2>Real problems. Measurable wins.</h2></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="work" id="cases"></div>
+    <p class="sample">Sample case studies shown for layout. Replace with your own projects and numbers in the <code>cases</code> list in the script.</p>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="rv" style="text-align:center;max-width:720px;margin:0 auto">
+      <p class="kick" style="justify-content:center">How we work</p>
+      <h2>From first call to real results, without the chaos</h2>
+      <p class="sub" style="margin-inline:auto">A clear plan, weekly updates and one point of contact. You always know what’s happening and why.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="nums rv" id="nums"></div>
+    <p class="note" style="text-align:center">Placeholder figures. Edit in the <code>nums</code> list in the script.</p>
+  </div>
+</section>
+
+<section class="band light">
+  <div class="wrap why">
+    <div class="rv">
+      <p class="kick">Why teams choose us</p>
+      <h2>A partner who gets your business, not just your brief</h2>
+      <div class="list">
+        <div><p><strong>One team, full stack</strong>Developers, automation engineers and marketers sit together, so nothing gets lost between agencies.</p></div>
+        <div><p><strong>Business first</strong>We start with your numbers and goals, then choose the tech. Never the other way around.</p></div>
+        <div><p><strong>You own everything</strong>Code, accounts, data and ad accounts are yours from day one.</p></div>
+        <div><p><strong>Reporting you can read</strong>A simple monthly report: what we did, what it delivered, what’s next.</p></div>
+      </div>
+    </div>
+    <div class="rv">
+      <p class="kick">Ways to work with us</p>
+      <div class="plans">
+        <div class="plan"><h3>Launch</h3><p>A new website, app or store, built fast and built right.</p><a class="btn" href="#contact" data-pick="Website / App">Get a quote</a></div>
+        <div class="plan hot"><h3>Automate <span class="badge">Most popular</span></h3><p>AI agents and workflows that take hours of manual work off your team.</p><a class="btn" href="#contact" data-pick="AI & Automation">Get a quote</a></div>
+        <div class="plan"><h3>Grow</h3><p>Monthly marketing, social and SEO/AEO/GEO that brings in leads.</p><a class="btn" href="#contact" data-pick="Marketing & SEO">Get a quote</a></div>
+        <div class="plan"><h3>Partner</h3><p>All of it, with a dedicated team that acts like your in-house department.</p><a class="btn" href="#contact" data-pick="Full partnership">Talk to us</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><p class="kick" style="justify-content:center">FAQ</p><h2>Questions we hear a lot</h2></div>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <p class="kick">Let’s talk</p>
+      <h2>Tell us where you want to be. We’ll show you how to get there.</h2>
+      <p class="sub">Book a free 30-minute consultation. You’ll leave with a clear plan, even if you don’t hire us.</p>
+      <div class="cinfo">
+        <a href="mailto:hello@markhorit.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small>hello@markhorit.com</span></a>
+        <a href="tel:+12125550147"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span><small>Call or WhatsApp</small>+1 (212) 555-0147</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=123+Madison+Ave+New+York+NY+10016"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><small>Office</small>123 Madison Ave, Suite 400, New York, NY 10016, USA</span></a>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Response time</small>Within 24 hours, Monday to Saturday</span></div>
+      </div>
+      <a class="mapc" href="https://www.google.com/maps/search/?api=1&query=123+Madison+Ave+New+York+NY+10016" aria-label="Open our office location in Google Maps">
+        <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="190" fill="#0d1532"/>
+          <path d="M-10 150 C80 120 140 170 230 140 S360 100 410 120" stroke="#163a6e" stroke-width="22" fill="none" opacity=".7"/>
+          <g stroke="#ffffff" stroke-opacity=".08" stroke-width="7"><path d="M30 -10 L-10 200"/><path d="M82 -10 L42 200"/><path d="M134 -10 L94 200"/><path d="M186 -10 L146 200"/><path d="M238 -10 L198 200"/><path d="M290 -10 L250 200"/><path d="M342 -10 L302 200"/><path d="M394 -10 L354 200"/><path d="M446 -10 L406 200"/><path d="M-10 20 L410 8"/><path d="M-10 58 L410 46"/><path d="M-10 96 L410 84"/><path d="M-10 134 L410 122"/><path d="M-10 172 L410 160"/></g>
+          <path d="M60 -10 L150 200" stroke="#3d7bff" stroke-opacity=".35" stroke-width="9"/>
+          <circle cx="214" cy="84" r="34" fill="#3d7bff" opacity=".18"/><circle cx="214" cy="84" r="16" fill="#3d7bff" opacity=".3"/>
+          <path d="M214 92 c-9-10-14-17-14-24a14 14 0 0 1 28 0c0 7-5 14-14 24Z" fill="#fff"/><circle cx="214" cy="68" r="5" fill="#3d7bff"/>
+        </svg>
+        <span class="mapl"><b>New York, NY</b><span>Open in Google Maps →</span></span>
+      </a>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <h3>Book your free consultation</h3>
+      <div><label id="needl">What do you need?</label><div class="opts" id="opts" role="group" aria-labelledby="needl"></div></div>
+      <div class="row">
+        <label>Your name<input id="fname" name="name" autocomplete="name" required></label>
+        <label>Email<input id="femail" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row">
+        <label>Company or website<input id="fco" name="company" autocomplete="organization"></label>
+        <label>Budget<select id="fbud" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option></select></label>
+      </div>
+      <label>Tell us about your goal<textarea id="fmsg" name="message" placeholder="e.g. We get 50 leads a month by WhatsApp and reply to all of them by hand…"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn pri" type="submit" style="justify-content:center">Book a Free Consultation <span class="arrow">→</span></button>
+      <p class="fine">No spam, no pressure. We reply within 24 hours. By sending this form you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+      <div class="done" role="status"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg></div><h3>Thanks, <span id="who">friend</span>!</h3><p class="fine" style="margin-top:10px">Your request is in. We’ll be in touch within 24 hours with times for your call.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#home"><i>M</i>Markhor IT</a><p style="margin-top:14px;max-width:320px">Software, automation and marketing for businesses that want to grow without the guesswork.</p><p style="margin-top:14px;max-width:320px">123 Madison Ave, Suite 400, New York, NY 10016, USA<br><a href="tel:+12125550147">+1 (212) 555-0147</a> · <a href="mailto:hello@markhorit.com">hello@markhorit.com</a></p></div>
+      <div><h4>Build</h4><ul><li><a href="#services">Websites & web apps</a></li><li><a href="#services">Software engineering</a></li><li><a href="#services">E-commerce</a></li></ul></div>
+      <div><h4>Automate</h4><ul><li><a href="#services">AI agents</a></li><li><a href="#services">Workflows & integrations</a></li><li><a href="#services">Chatbots</a></li></ul></div>
+      <div><h4>Grow</h4><ul><li><a href="#services">Social media</a></li><li><a href="#search">SEO · AEO · GEO</a></li><li><a href="#services">Paid ads</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Markhor IT. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn pri" href="#contact">Book a Free Consultation →</a></div>
+
+<script>
+{
+/* ====== EDIT CONTENT HERE ====== */
+const I = { // small line icons
+  code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 8H7"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+  bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/>',
+  flow:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+  plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4"/>',
+  mega:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1ZM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/>',
+  rocket:'<path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5 7-7ZM15 9h.01"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const services = [
+  {tab:'Build', title:'Build', lead:'Websites, apps and software that look premium and actually convert.',
+   bullets:['Full-stack development','Custom software engineering','Clean, fast, secure code','Built to scale with you'],
+   cards:[
+    {i:'code',t:'Websites & web apps',d:'Fast, beautiful sites and dashboards built on modern stacks.',tags:['Next.js','React','Node']},
+    {i:'layers',t:'Custom software',d:'Portals, SaaS products and internal tools shaped around how you work.',tags:['APIs','Cloud','Databases']},
+    {i:'cart',t:'E-commerce',d:'Stores that load fast, look great and turn browsers into buyers.',tags:['Shopify','WooCommerce','Payments']},
+    {i:'phone',t:'Mobile apps',d:'iOS and Android apps your customers will keep on their home screen.',tags:['React Native','Flutter']}]},
+  {tab:'Automate', title:'Automate', lead:'AI agents and workflows that do the repetitive work, 24/7, without mistakes.',
+   bullets:['AI agents & intelligent workflows','Business process automation','CRM and tool integrations','Hours saved, every week'],
+   cards:[
+    {i:'bot',t:'AI agents',d:'Agents that qualify leads, answer customers and handle back-office tasks.',tags:['LLMs','RAG','Voice']},
+    {i:'flow',t:'Workflow automation',d:'Connect your apps so data moves itself. No more copy-paste.',tags:['n8n','Make','Zapier']},
+    {i:'chat',t:'WhatsApp & chatbots',d:'Instant replies on WhatsApp, Instagram and your site, day and night.',tags:['WhatsApp API','Live chat']},
+    {i:'plug',t:'CRM & integrations',d:'One clean pipeline from first click to paid invoice.',tags:['HubSpot','GoHighLevel','Sheets']}]},
+  {tab:'Grow', title:'Grow', lead:'Marketing that brings in the right customers, and proves it in numbers.',
+   bullets:['Full-stack digital marketing','Social media marketing','SEO, AEO and GEO','Ads that pay for themselves'],
+   cards:[
+    {i:'mega',t:'Performance ads',d:'Meta, Google and TikTok campaigns built around cost per customer.',tags:['Meta','Google','TikTok']},
+    {i:'heart',t:'Social media',d:'Content, reels and community that make people stop scrolling.',tags:['Strategy','Content','Reels']},
+    {i:'search',t:'SEO · AEO · GEO',d:'Rank on Google and get recommended by ChatGPT and AI search.',tags:['Technical','Content','Schema']},
+    {i:'chart',t:'Funnels & CRO',d:'Landing pages, email and tracking that turn more visitors into leads.',tags:['Analytics','A/B tests','Email']}]}
+];
+
+const cases = [ // SAMPLE projects: replace with your own
+  {cat:'Automate',client:'Clinic group',t:'AI receptionist on WhatsApp',d:'An agent books, reschedules and reminds patients across 4 branches.',r:[['72%','chats handled by AI'],['−40%','no-shows']],c:['#1b2b6b','#3d7bff']},
+  {cat:'Build',client:'Fashion retailer',t:'Headless store rebuild',d:'A new storefront that loads in under a second on mobile.',r:[['2.1×','conversion rate'],['0.9s','load time']],c:['#24173f','#8b6cff']},
+  {cat:'Grow',client:'Real estate developer',t:'Lead engine for a new launch',d:'Meta ads, landing pages and instant WhatsApp follow-up.',r:[['3,400','qualified leads'],['−55%','cost per lead']],c:['#0f2a3a','#2fb6c9']},
+  {cat:'Build',client:'Logistics startup',t:'Dispatch dashboard & driver app',d:'Live tracking and routing that replaced three spreadsheets.',r:[['18 hrs','saved per week'],['4 mo','to launch']],c:['#18213a','#6ea0ff']},
+  {cat:'Grow',client:'B2B software firm',t:'SEO + GEO program',d:'Content and schema that got the brand cited in AI answers.',r:[['+310%','organic traffic'],['#1','for 40 keywords']],c:['#1a1f33','#3ddc97']},
+  {cat:'Automate',client:'Accounting firm',t:'Invoice & onboarding workflows',d:'Documents read by AI and pushed straight into their ledger.',r:[['90%','less manual entry'],['3 days','to 3 hours']],c:['#201a3a','#a48bff']}
+];
+
+const steps = [
+  {i:'call',t:'Discover',d:'A free call to understand your business, goals and numbers.',w:'Week 1'},
+  {i:'map',t:'Plan',d:'A clear roadmap with scope, timeline and a fixed quote.',w:'Week 1–2'},
+  {i:'code',t:'Build',d:'We design, develop and automate, with demos every week.',w:'Week 2–8'},
+  {i:'rocket',t:'Launch & grow',d:'We go live, track results and keep improving every month.',w:'Ongoing'}
+];
+
+const nums = [ // PLACEHOLDER figures: replace with your real ones
+  {n:120,s:'+',l:'Projects delivered'},{n:15,s:'+',l:'Countries served'},{n:50,s:'k+',l:'Hours automated for clients'},{n:98,s:'%',l:'Client retention'}
+];
+
+const faqs = [
+  ['How much does a project cost?','It depends on scope. A business website usually starts lower than a custom app or AI system. After our free call you get a fixed quote, so there are no surprises.'],
+  ['How long does it take?','Most websites go live in 2 to 4 weeks. Automations and AI agents take 2 to 6 weeks. Larger software projects are planned in phases so you see progress early.'],
+  ['What is AEO and GEO?','AEO (answer engine optimisation) helps you appear in direct answers, voice search and featured snippets. GEO (generative engine optimisation) helps AI tools like ChatGPT, Gemini and Perplexity mention and recommend your business.'],
+  ['Can AI agents really work in my business?','If your team repeats the same tasks every day, like answering enquiries, booking, data entry or follow-ups, an AI agent can usually take most of it over. We’ll show you exactly where on the first call.'],
+  ['Where are you based?','Our office is in New York and our team works with clients across the US and worldwide. Meetings are always scheduled in your time zone.'],
+  ['What happens after launch?','We offer monthly support, growth and marketing plans. You can also take everything in-house, because you own all the code and accounts.']
+];
+
+const marquee = ['Full-stack development','AI agents','Business automation','Software engineering','Social media marketing','SEO','AEO','GEO','Performance ads','E-commerce','Mobile apps','CRM integrations'];
+
+/* ====== RENDER ====== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#yr').textContent = new Date().getFullYear();
+const mq = marquee.map(m=>`<span>${esc(m)}</span>`).join('');
+$('#track').innerHTML = mq + mq;
+
+// hero diagram
+const nodes = [
+  {x:20,y:17,l:'Website',i:'code'},{x:80,y:17,l:'AI agent',i:'bot'},
+  {x:17,y:52,l:'Ads & social',i:'mega'},{x:86,y:52,l:'CRM',i:'plug'},
+  {x:25,y:86,l:'SEO · GEO',i:'search'},{x:75,y:86,l:'Automations',i:'flow'}
+];
+const core = {x:50,y:51};
+const stage = $('#stage'), wires = $('#wires');
+const sy = y => y*0.85;
+wires.innerHTML = `<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3d7bff" stop-opacity=".15"/><stop offset="1" stop-color="#8b6cff" stop-opacity=".55"/></linearGradient></defs>` +
+  Array.from({length:9},(_,i)=>`<line x1="${i*12.5}" y1="0" x2="${i*12.5}" y2="85" stroke="#fff" stroke-opacity=".03" stroke-width=".2"/>`).join('') +
+  nodes.map((n,k)=>{
+    const d=`M${n.x} ${sy(n.y)} C ${(n.x+core.x)/2} ${sy(n.y)}, ${(n.x+core.x)/2} ${sy(core.y)}, ${core.x} ${sy(core.y)}`;
+    return `<path id="w${k}" d="${d}" fill="none" stroke="url(#g)" stroke-width=".5"/>
+      <circle r=".9" fill="#9fc0ff"><animateMotion dur="${2.4+k*.35}s" repeatCount="indefinite" begin="${k*.4}s"><mpath href="#w${k}"/></animateMotion></circle>`;
+  }).join('');
+stage.insertAdjacentHTML('beforeend',
+  nodes.map(n=>`<div class="node" style="left:${n.x}%;top:${n.y}%"><em>${svg(n.i)}</em>${esc(n.l)}</div>`).join('') +
+  `<div class="node core" style="left:${core.x}%;top:${core.y}%"><em>${svg('rocket')}</em><span>Growth engine</span></div>`);
+
+// services tabs
+const tabs = $('#tabs'), panel = $('#panel');
+tabs.innerHTML = services.map((s,k)=>`<button class="tab" role="tab" id="t${k}" aria-selected="${k===0}" data-k="${k}">${esc(s.tab)}</button>`).join('');
+const showSvc = k => {
+  const s = services[k];
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected', j===k));
+  panel.setAttribute('aria-labelledby','t'+k);
+  panel.innerHTML = `<div class="pillar fade"><p class="kick">${esc(s.tab)}</p><h3>${esc(s.lead)}</h3><ul>${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+    <a class="btn pri" href="#contact" style="margin-top:26px;align-self:start;position:relative;z-index:1" data-pick="${k===0?'Website / App':k===1?'AI & Automation':'Marketing & SEO'}">Start a ${esc(s.tab.toLowerCase())} project →</a></div>
+    <div class="cards">${s.cards.map((c,j)=>`<article class="card fade" style="animation-delay:${j*70}ms"><div class="ic">${svg(c.i)}</div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('')}</div>`;
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) showSvc(+b.dataset.k)});
+tabs.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');
+  const nx=(cur+(e.key==='ArrowRight'?1:-1)+services.length)%services.length; showSvc(nx); tabs.children[nx].focus();
+});
+showSvc(0);
+
+// case studies
+const shot = (c,k) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="cg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.c[0]}"/><stop offset="1" stop-color="#0a1024"/></linearGradient></defs>
+  <rect width="320" height="200" fill="url(#cg${k})"/><circle cx="270" cy="30" r="90" fill="${c.c[1]}" opacity=".25"/>
+  <rect x="40" y="38" width="240" height="150" rx="10" fill="#0d1430" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x="40" y="38" width="240" height="18" rx="10" fill="#ffffff" fill-opacity=".05"/><circle cx="52" cy="47" r="3" fill="#ffffff" opacity=".3"/><circle cx="62" cy="47" r="3" fill="#ffffff" opacity=".3"/>
+  <rect x="56" y="70" width="90" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="56" y="88" width="130" height="6" rx="3" fill="#fff" opacity=".25"/>
+  <rect x="56" y="104" width="58" height="18" rx="9" fill="${c.c[1]}"/>
+  <path d="M160 170 L190 150 L215 158 L240 128 L264 110" fill="none" stroke="${c.c[1]}" stroke-width="3" stroke-linecap="round"/>
+  <rect x="56" y="136" width="40" height="38" rx="6" fill="#fff" opacity=".06"/><rect x="104" y="136" width="40" height="38" rx="6" fill="#fff" opacity=".06"/></svg>`;
+const filters = $('#filters'); let cat='All';
+filters.innerHTML = ['All','Build','Automate','Grow'].map(f=>`<button class="chip" aria-pressed="${f==='All'}" data-f="${f}">${f}</button>`).join('');
+const showCases = () => {
+  $('#cases').innerHTML = cases.map((c,k)=>({c,k})).filter(({c})=>cat==='All'||c.cat===cat).map(({c,k},j)=>`
+    <article class="case fade" style="animation-delay:${j*60}ms"><div class="shot">${shot(c,k)}</div><div class="cbody"><small>${esc(c.cat)} · ${esc(c.client)}</small><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
+    <div class="res3">${c.r.map(r=>`<div><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join('')}</div></div></article>`).join('');
+};
+filters.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; cat=b.dataset.f; [...filters.children].forEach(x=>x.setAttribute('aria-pressed',x===b)); showCases()});
+showCases();
+
+$('#steps').innerHTML = steps.map((s,k)=>`<div class="step rv" style="transition-delay:${k*90}ms"><div class="dot">${svg(s.i)}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><small>${esc(s.w)}</small></div>`).join('');
+$('#nums').innerHTML = nums.map(n=>`<div><b data-n="${n.n}" data-s="${esc(n.s)}">0${esc(n.s)}</b><span>${esc(n.l)}</span></div>`).join('');
+$('#faqs').innerHTML = faqs.map(f=>`<details class="rv"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+
+// counters
+const count = (el,to,suf,ms=1400) => { const t0=performance.now(); const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms)), v=Math.round(to*(1-(1-p)**3)); el.textContent=v.toLocaleString()+suf; if(p<1) requestAnimationFrame(step)}; requestAnimationFrame(step) };
+
+// reveal on scroll
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in');
+  if(e.target.id==='nums') e.target.querySelectorAll('b').forEach(b=>count(b,+b.dataset.n,b.dataset.s));
+  io.unobserve(e.target) }),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>{count($('#k1'),284,'');count($('#k2'),126,'');const k3=$('#k3');const t0=performance.now();const st=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1400));k3.textContent='+'+Math.round(38*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)},500);
+
+// header + mobile menu + sticky CTA
+const hdr=$('header'), mbar=$('#mbar');
+const onScroll=()=>{hdr.classList.toggle('on',scrollY>10); const c=$('#contact').getBoundingClientRect().top; mbar.classList.toggle('show',scrollY>600 && c>innerHeight)};
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+const burger=$('#burger'), links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open'); burger.setAttribute('aria-expanded',o); burger.textContent=o?'✕':'☰'});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.textContent='☰'}});
+
+// form
+const need = ['Website / App','Custom software','AI & Automation','Marketing & SEO','Social media','Full partnership'];
+const opts=$('#opts'); const picked=new Set();
+opts.innerHTML = need.map(n=>`<button type="button" aria-pressed="false" data-v="${esc(n)}">${esc(n)}</button>`).join('');
+const pick=(v,on)=>{const b=[...opts.children].find(x=>x.dataset.v===v); if(!b) return; on=on??!picked.has(v); on?picked.add(v):picked.delete(v); b.setAttribute('aria-pressed',on)};
+opts.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) pick(b.dataset.v)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]'); if(a) pick(a.dataset.pick,true)});
+const form=$('#form');
+try{const d=JSON.parse(localStorage.getItem('mit-draft')||'{}'); ['fname','femail','fco','fmsg'].forEach(id=>{if(d[id]) $('#'+id).value=d[id]})}catch(_){}
+form.addEventListener('input',()=>{try{localStorage.setItem('mit-draft',JSON.stringify(Object.fromEntries(['fname','femail','fco','fmsg'].map(id=>[id,$('#'+id).value]))))}catch(_){}});
+form.addEventListener('submit',e=>{
+  e.preventDefault(); const err=$('#err');
+  const name=$('#fname').value.trim(), email=$('#femail').value.trim();
+  if(!name){err.textContent='Please add your name.';$('#fname').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Please add a valid email so we can reply.';$('#femail').focus();return}
+  err.textContent='';
+  /* CONNECT YOUR FORM HERE: send {name,email,company,budget,message,services:[...picked]} to Formspree, Web3Forms, your CRM or a webhook. */
+  $('#who').textContent=name.split(' ')[0];
+  form.classList.add('sent'); try{localStorage.removeItem('mit-draft')}catch(_){}
+});
+}
+</script>
+</body>
+</html>
