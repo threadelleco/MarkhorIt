@@ -361,6 +361,8 @@ fieldset.field{border:0;padding:0;margin:0}
 [lang="ur"] .btn{line-height:1.8;padding-block:4px}
 [lang="ur"] .menu a,[lang="ur"] .menu button.mlink{line-height:1.9;padding-block:4px}
 [lang="ur"] .kicker,[lang="ur"] .label,[lang="ur"] .mega h3,[lang="ur"] .fgrid h2,[lang="ur"] .proj dt{letter-spacing:0;text-transform:none;line-height:1.9}
+[lang="ur"] .field label,[lang="ur"] .field legend{line-height:2;padding-bottom:.35rem}
+[lang="ur"] .opts span,[lang="ur"] .consent{line-height:2}
 [dir="rtl"] .btn .ar,[dir="rtl"] .link-ar .ar{transform:scaleX(-1)}
 [dir="rtl"] .btn:hover .ar,[dir="rtl"] .link-ar:hover .ar{transform:scaleX(-1) translateX(4px)}
 [dir="rtl"] .kicker::before{background:linear-gradient(240deg,var(--cyan-400),var(--violet-500))}
