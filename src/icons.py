@@ -61,7 +61,7 @@ def icon(name, cls=None, label=None):
     path = _P.get(name, _P["spark"])
     a = ' aria-hidden="true" focusable="false"' if not label else f' role="img" aria-label="{label}"'
     c = f' class="{cls}"' if cls else ""
-    return (f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+    return (f'<svg{c} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
             f'stroke-linecap="round" stroke-linejoin="round"{a}>{path}</svg>')
 
 
