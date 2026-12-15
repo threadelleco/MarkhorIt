@@ -11,7 +11,7 @@ UI = {
     "lang_suggest": "This page is also available in German.", "lang_suggest_go": "Auf Deutsch lesen", "lang_suggest_stay": "Stay in English",
     "svc": {"problems": "Problems businesses face", "solution": "How Markhor IT Solution solves it", "benefits": "Key benefits", "deliverables": "What you get", "process": "How we work", "ideal": "Who it's for", "faqs": "Frequently asked questions", "related": "Related services", "cta_h2": "Let's talk about your project", "cta_p": "Book a free strategy call. We'll look at where you are today and map the fastest route to your goals."},
     "placeholder": "To be confirmed",
-    "footer": {"company": "Company", "services": "Services", "contact": "Contact", "legal": "Legal", "rights": "All rights reserved.", "privacy": "Privacy Policy", "terms": "Terms of Service", "cookies": "Cookie Policy", "impressum": "Legal Notice"},
+    "footer": {"company": "Company", "services": "Services", "contact": "Contact", "legal": "Legal", "rights": "All rights reserved.", "privacy": "Privacy Policy", "terms": "Terms of Use", "cookies": "Cookie Policy", "impressum": "Legal Notice"},
     "contact": {"email": "Email", "phone": "Phone", "whatsapp": "WhatsApp", "whatsapp_cta": "Chat on WhatsApp", "location": "Location", "book": "Book a call"},
     "form": {
         "service": "What do you need help with?", "service_opts": ["Website or e-commerce", "Custom software or app", "CRM & automation", "AI agents", "Paid advertising", "SEO, AEO & GEO", "Long-Term Growth Partnership", "Strategy call", "Not sure yet"],
