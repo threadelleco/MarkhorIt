@@ -17,10 +17,11 @@ BRAND_SHORT = "MIT"
 EMAIL = "andrewjhon831@gmail.com"              # shown on the site; the form sends enquiries here
 PHONE = None                                   # e.g. "+92 300 0000000" (shown and used for tel: links)
 WHATSAPP = None                                # digits only with country code, e.g. "923000000000"
-LOCATION = "Pakistan"                          # e.g. "Lahore, Pakistan"
+LOCATION = "First Floor, ARK Business Center, Block C Faisal Town, Islamabad, 44000, Pakistan"  # shown on contact page and footer
 CONTACT_PERSON = "Andrew Jhon"
 LEGAL_NAME = "Andrew Jhon"                     # person or registered company behind the brand
-LEGAL_ADDRESS = "PLACEHOLDER: registered business address"
+LEGAL_ADDRESS = "First Floor, ARK Business Center, Block C Faisal Town, Islamabad, 44000, Pakistan"
+ADDRESS_PARTS = {"streetAddress": "First Floor, ARK Business Center, Block C Faisal Town", "addressLocality": "Islamabad", "postalCode": "44000", "addressCountry": "PK"}
 LEGAL_COUNTRY = "Pakistan"
 
 # ---- Integrations (need your approval before they are switched on) ----------

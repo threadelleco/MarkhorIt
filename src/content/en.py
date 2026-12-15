@@ -104,7 +104,7 @@ HOME = {
 # Shared FAQs (home + contact)
 FAQS = [
     ("What does Markhor IT Solution do?", "We build websites, e-commerce stores, software and apps; we automate sales and operations with CRM, workflow automation and AI agents; and we grow businesses with paid ads, SEO, content and AI-search optimisation (AEO and GEO)."),
-    ("Do you work with businesses outside your own country?", "Yes. We work with businesses worldwide, communicate in English, German and Urdu, and schedule calls in your time zone."),
+    ("Do you work with businesses outside your own country?", "Yes. We work remotely with businesses worldwide, schedule calls in your time zone, and this website is available in English, German and Urdu."),
     ("How much does a project cost?", "It depends on scope. After the strategy call you receive a written proposal with a clear scope and price before any work starts. We don't publish fixed prices because no two businesses need exactly the same thing."),
     ("How long does a project take?", "A business website usually takes a few weeks; automations and AI agents are often similar; larger software is delivered in phases. Your proposal includes a timeline with milestones."),
     ("Do you guarantee rankings or results?", "No honest agency can guarantee rankings, leads or sales, because platforms and markets are outside anyone's control. We guarantee a clear plan, transparent reporting and accountable work."),
@@ -202,7 +202,7 @@ ABOUT = {
     "team_h2": "The team",
     "team_p": "PLACEHOLDER: Add a short introduction to the founder and team (names, roles, experience, photos) once you're ready to share it.",
     "global_h2": "Working with clients worldwide",
-    "global_p": "We work remotely with businesses across time zones, in English, German and Urdu. Calls are scheduled in your time zone, and every project has a single point of contact.",
+    "global_p": "We work remotely with businesses across time zones. Calls are scheduled in your time zone, and every project has a single point of contact.",
 }
 
 WORK = {

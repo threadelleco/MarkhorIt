@@ -221,7 +221,7 @@ def contact_items(ctx, cls=""):
         out.append(f'<a href="https://wa.me/{E(CFG.WHATSAPP)}" target="_blank" rel="noopener">{icon("chat")}<span><small>{E(c["whatsapp"])}</small>{E(c["whatsapp_cta"])}</span></a>')
     out.append(f'<a href="{book_href(ctx)}"{book_attrs()}>{icon("calendar")}<span><small>{E(c["book"])}</small>{E(ui["cta_book"])}</span></a>')
     if CFG.LOCATION:
-        out.append(f'<div>{icon("pin")}<span><small>{E(c["location"])}</small>{txt(ctx, CFG.LOCATION)}</span></div>')
+        out.append(f'<div>{icon("pin")}<span><small>{E(c["location"])}</small><span class="ltr" dir="ltr">{txt(ctx, CFG.LOCATION)}</span></span></div>')
     return "".join(out)
 
 
@@ -235,7 +235,7 @@ def footer(ctx, page):
                     [("privacy", "privacy"), ("terms", "terms"), ("cookies", "cookies"), ("legal-notice", "impressum")])
     social = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener me">{E(n)}</a></li>' for n, u in CFG.SOCIAL.items())
     langs = " · ".join(f'<a href="{ctx.u(page if page is not None else "", l)}" hreflang="{l}" lang="{l}" data-lang="{l}">{E(UI[l]["lang_name"])}</a>' for l in LANGS)
-    loc = f'<p>{txt(ctx, CFG.LOCATION)}</p>' if CFG.LOCATION else ""
+    loc = f'<p dir="ltr" class="ltr">{txt(ctx, CFG.LOCATION)}</p>' if CFG.LOCATION else ""
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="fgrid">
 <div class="fabout"><a class="logo" href="{ctx.u("")}">{logo_mark("lmf")}<span>Markhor <b>IT</b> <span class="sol">Solution</span></span></a><p>{E(C.SITE["footer_about"])}</p>{loc}</div>
@@ -290,6 +290,9 @@ def org_ld(ctx):
         org["email"] = CFG.EMAIL
     if CFG.PHONE and not PH(CFG.PHONE):
         org["telephone"] = CFG.PHONE
+    parts = getattr(CFG, "ADDRESS_PARTS", None)
+    if parts:
+        org["address"] = {"@type": "PostalAddress", **parts}
     if CFG.SOCIAL:
         org["sameAs"] = list(CFG.SOCIAL.values())
     return org

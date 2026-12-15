@@ -320,10 +320,10 @@ SERVICES = {
     "intro": "The right content answers your buyers' questions before they ask, ranks in search and gets cited by AI assistants. We plan and produce content that supports real business goals.",
     "problems": ["Your blog is outdated or empty", "Content gets published but nobody reads it", "Sales keeps answering the same questions", "You need content in more than one language"],
     "solution": "We research what your customers search and ask, build a content plan linked to your services, and produce articles, guides, landing pages and case studies in your voice. Each piece is optimised for search and AI answers and promoted through the right channels.",
-    "benefits": [("Organic traffic", "Content that ranks for buyer questions."), ("Authority", "Expertise shown, not just claimed."), ("Sales enablement", "Answers your team can share."), ("Multilingual", "English, German and Urdu content.")],
+    "benefits": [("Organic traffic", "Content that ranks for buyer questions."), ("Authority", "Expertise shown, not just claimed."), ("Sales enablement", "Answers your team can share."), ("Multilingual", "Content planned per market and language.")],
     "deliverables": ["Content strategy and editorial calendar", "SEO articles and guides", "Service and landing page copy", "Case study writing (with client approval)", "Content refreshes for existing pages", "Distribution and performance reporting"],
-    "ideal": ["B2B and professional service firms", "Businesses investing in SEO", "Brands entering German or Urdu-speaking markets", "Companies with expertise to share"],
-    "faqs": [("Is the content written by AI?", "We may use AI tools for research and drafts, but every piece is planned, edited and fact-checked by people."), ("How often should we publish?", "Quality beats volume. We recommend a realistic rhythm you can sustain."), ("Can you write in German and Urdu?", "Yes, with localisation rather than literal translation.")],
+    "ideal": ["B2B and professional service firms", "Businesses investing in SEO", "Brands entering new language markets", "Companies with expertise to share"],
+    "faqs": [("Is the content written by AI?", "We may use AI tools for research and drafts, but every piece is planned, edited and fact-checked by people."), ("How often should we publish?", "Quality beats volume. We recommend a realistic rhythm you can sustain."), ("Can you create content in other languages?", "Often, yes. We localise rather than translate word for word; tell us your markets and we'll confirm which languages we can cover well.")],
     "related": ["seo", "aeo-geo", "long-term-growth-partnership"],
 },
 "aeo-geo": {
