@@ -761,7 +761,8 @@ def sitemap():
 def check():
     items = [(k, getattr(CFG, k)) for k in ["EMAIL", "PHONE", "WHATSAPP", "LOCATION", "LEGAL_NAME", "LEGAL_ADDRESS",
                                             "LEGAL_COUNTRY", "FORM_ENDPOINT", "BOOKING_URL"]]
-    todo = [k for k, v in items if v is None or PH(v)]
+    optional = {"PHONE", "WHATSAPP"}  # None means "deliberately not shown", not a gap
+    todo = [k for k, v in items if PH(v) or (v is None and k not in optional)]
     for l in LANGS:
         C = LANG_DATA[l][0]
         if PH(C.ABOUT.get("team_p", "")):

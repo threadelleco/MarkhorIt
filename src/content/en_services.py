@@ -20,7 +20,7 @@ SERVICES = {
 "ecommerce-development": {
     "cat": "build", "name": "E-commerce Website Development", "icon": "cart",
     "short": "Online stores that load fast, build trust and make buying easy.",
-    "title": "E-commerce Development: Shopify & WooCommerce | Markhor IT Solution",
+    "title": "E-commerce Store Development | Markhor IT Solution",
     "desc": "Conversion-focused e-commerce stores on Shopify, WooCommerce or custom stacks. Fast product pages, smooth checkout and marketing integrations.",
     "h1": "E-commerce development built for sales, not just a catalogue",
     "intro": "A good online store feels effortless: products are easy to find, pages load instantly and checkout takes seconds. We build stores that remove friction at every step between interest and purchase.",
