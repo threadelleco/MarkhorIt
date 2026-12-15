@@ -1,6 +1,7 @@
 /* Markhor IT Solution: site behaviour. No external libraries, no tracking. */
 (function () {
   "use strict";
+  window.MK_READY = true;
   var doc = document, html = doc.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LANG_KEY = "mk-lang";

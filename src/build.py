@@ -156,7 +156,7 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
 <link rel="apple-touch-icon" href="{ctx.a("apple-touch-icon.png")}">
 <link rel="preload" href="{ctx.a(f"assets/fonts/{font}.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{ctx.a("assets/css/main.css")}?v={asset_hash("assets/css/main.css")}">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");setTimeout(function(){{if(!window.MK_READY)document.documentElement.classList.add("rv-off")}},2500)</script>
 <script src="{ctx.a("assets/js/main.js")}?v={asset_hash("assets/js/main.js")}" defer></script>
 {ld}
 </head>'''

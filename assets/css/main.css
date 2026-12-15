@@ -430,3 +430,4 @@ fieldset.field{border:0;padding:0;margin:0}
 .badge svg{inline-size:14px;block-size:14px;flex:none}
 .direct svg{inline-size:22px;block-size:22px;flex:none;color:var(--cyan-500,#24C8FF)}
 .page-hero .badge.premium{display:flex;inline-size:fit-content;margin-block:0 var(--s-4)}
+.rv-off .rv{opacity:1!important;transform:none!important}
