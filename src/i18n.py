@@ -41,7 +41,7 @@ UI = {
     "lang_suggest": "Diese Seite gibt es auch auf Deutsch.", "lang_suggest_go": "Auf Deutsch lesen", "lang_suggest_stay": "Auf Englisch bleiben",
     "svc": {"problems": "Typische Herausforderungen", "solution": "So löst Markhor IT Solution das", "benefits": "Ihre Vorteile", "deliverables": "Was Sie erhalten", "process": "So arbeiten wir", "ideal": "Für wen es passt", "faqs": "Häufige Fragen", "related": "Passende Leistungen", "cta_h2": "Lassen Sie uns über Ihr Projekt sprechen", "cta_p": "Buchen Sie ein kostenloses Strategiegespräch. Wir schauen uns Ihren aktuellen Stand an und zeigen den schnellsten Weg zu Ihren Zielen."},
     "placeholder": "Wird noch ergänzt",
-    "footer": {"company": "Unternehmen", "services": "Leistungen", "contact": "Kontakt", "legal": "Rechtliches", "rights": "Alle Rechte vorbehalten.", "privacy": "Datenschutzerklärung", "terms": "AGB", "cookies": "Cookie-Richtlinie", "impressum": "Impressum"},
+    "footer": {"company": "Unternehmen", "services": "Leistungen", "contact": "Kontakt", "legal": "Rechtliches", "rights": "Alle Rechte vorbehalten.", "privacy": "Datenschutzerklärung", "terms": "Nutzungsbedingungen", "cookies": "Cookie-Richtlinie", "impressum": "Impressum"},
     "contact": {"email": "E-Mail", "phone": "Telefon", "whatsapp": "WhatsApp", "whatsapp_cta": "Per WhatsApp schreiben", "location": "Standort", "book": "Termin buchen"},
     "form": {
         "service": "Wobei dürfen wir Sie unterstützen?", "service_opts": ["Website oder Onlineshop", "Individuelle Software oder App", "CRM & Automatisierung", "KI-Agenten", "Bezahlte Werbung", "SEO, AEO & GEO", "Langfristige Wachstumspartnerschaft", "Strategiegespräch", "Noch unklar"],
