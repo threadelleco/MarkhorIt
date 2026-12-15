@@ -9,7 +9,7 @@ UI = {
     "all_services": "All services", "view": "View", "learn_more": "Learn more", "explore": "Explore", "home": "Home",
     "breadcrumb": "Breadcrumb",
     "lang_suggest": "This page is also available in German.", "lang_suggest_go": "Auf Deutsch lesen", "lang_suggest_stay": "Stay in English",
-    "svc": {"problems": "Problems businesses face", "solution": "How Markhor IT solves it", "benefits": "Key benefits", "deliverables": "What you get", "process": "How we work", "ideal": "Who it's for", "faqs": "Frequently asked questions", "related": "Related services", "cta_h2": "Let's talk about your project", "cta_p": "Book a free strategy call. We'll look at where you are today and map the fastest route to your goals."},
+    "svc": {"problems": "Problems businesses face", "solution": "How Markhor IT Solution solves it", "benefits": "Key benefits", "deliverables": "What you get", "process": "How we work", "ideal": "Who it's for", "faqs": "Frequently asked questions", "related": "Related services", "cta_h2": "Let's talk about your project", "cta_p": "Book a free strategy call. We'll look at where you are today and map the fastest route to your goals."},
     "placeholder": "To be confirmed",
     "footer": {"company": "Company", "services": "Services", "contact": "Contact", "legal": "Legal", "rights": "All rights reserved.", "privacy": "Privacy Policy", "terms": "Terms of Service", "cookies": "Cookie Policy", "impressum": "Legal Notice"},
     "contact": {"email": "Email", "phone": "Phone", "whatsapp": "WhatsApp", "whatsapp_cta": "Chat on WhatsApp", "location": "Location", "book": "Book a call"},
@@ -21,13 +21,13 @@ UI = {
         "budget": "Project budget", "budget_opts": ["Not sure yet", "Under $2,500", "$2,500 to $10,000", "$10,000 to $25,000", "$25,000+", "Monthly retainer"],
         "message": "Tell us about your project", "message_ph": "What are you trying to achieve, and what is getting in the way?",
         "pref": "How should we contact you?", "pref_opts": ["Email", "Phone", "WhatsApp", "Video call"],
-        "consent": "I agree that Markhor IT may use these details to reply to my enquiry, as described in the Privacy Policy.",
+        "consent": "I agree that Markhor IT Solution may use these details to reply to my enquiry, as described in the Privacy Policy.",
         "submit": "Send enquiry", "sending": "Sending…", "required": "Required",
         "err_name": "Please enter your name.", "err_email": "Please enter a valid email address.", "err_message": "Please tell us a little about your project.", "err_consent": "Please confirm you agree so we can reply.", "err_service": "Please choose at least one option.",
         "ok_h": "Thank you. Your enquiry has been sent.", "ok_p": "We'll reply by email with next steps.",
         "fail": "Sorry, your message couldn't be sent. Please try again or email us directly.",
         "mail_h": "Almost done: please send the email.", "mail_p": "Your email app should now open with your enquiry filled in. Press send to reach us. If nothing opened, email us directly at",
-        "subject": "New enquiry from the Markhor IT website",
+        "subject": "New enquiry from the Markhor IT Solution website",
     },
     "placeholder_note": "Contact details are being confirmed.",
 },
@@ -39,7 +39,7 @@ UI = {
     "all_services": "Alle Leistungen", "view": "Ansehen", "learn_more": "Mehr erfahren", "explore": "Entdecken", "home": "Start",
     "breadcrumb": "Brotkrumennavigation",
     "lang_suggest": "Diese Seite gibt es auch auf Deutsch.", "lang_suggest_go": "Auf Deutsch lesen", "lang_suggest_stay": "Auf Englisch bleiben",
-    "svc": {"problems": "Typische Herausforderungen", "solution": "So löst Markhor IT das", "benefits": "Ihre Vorteile", "deliverables": "Was Sie erhalten", "process": "So arbeiten wir", "ideal": "Für wen es passt", "faqs": "Häufige Fragen", "related": "Passende Leistungen", "cta_h2": "Lassen Sie uns über Ihr Projekt sprechen", "cta_p": "Buchen Sie ein kostenloses Strategiegespräch. Wir schauen uns Ihren aktuellen Stand an und zeigen den schnellsten Weg zu Ihren Zielen."},
+    "svc": {"problems": "Typische Herausforderungen", "solution": "So löst Markhor IT Solution das", "benefits": "Ihre Vorteile", "deliverables": "Was Sie erhalten", "process": "So arbeiten wir", "ideal": "Für wen es passt", "faqs": "Häufige Fragen", "related": "Passende Leistungen", "cta_h2": "Lassen Sie uns über Ihr Projekt sprechen", "cta_p": "Buchen Sie ein kostenloses Strategiegespräch. Wir schauen uns Ihren aktuellen Stand an und zeigen den schnellsten Weg zu Ihren Zielen."},
     "placeholder": "Wird noch ergänzt",
     "footer": {"company": "Unternehmen", "services": "Leistungen", "contact": "Kontakt", "legal": "Rechtliches", "rights": "Alle Rechte vorbehalten.", "privacy": "Datenschutzerklärung", "terms": "AGB", "cookies": "Cookie-Richtlinie", "impressum": "Impressum"},
     "contact": {"email": "E-Mail", "phone": "Telefon", "whatsapp": "WhatsApp", "whatsapp_cta": "Per WhatsApp schreiben", "location": "Standort", "book": "Termin buchen"},
@@ -51,7 +51,7 @@ UI = {
         "budget": "Projektbudget", "budget_opts": ["Noch unklar", "Unter 2.500 €", "2.500 € bis 10.000 €", "10.000 € bis 25.000 €", "Über 25.000 €", "Monatliche Betreuung"],
         "message": "Erzählen Sie uns von Ihrem Projekt", "message_ph": "Was möchten Sie erreichen und was steht Ihnen dabei im Weg?",
         "pref": "Wie dürfen wir Sie kontaktieren?", "pref_opts": ["E-Mail", "Telefon", "WhatsApp", "Videocall"],
-        "consent": "Ich bin einverstanden, dass Markhor IT diese Angaben zur Beantwortung meiner Anfrage verwendet, wie in der Datenschutzerklärung beschrieben.",
+        "consent": "Ich bin einverstanden, dass Markhor IT Solution diese Angaben zur Beantwortung meiner Anfrage verwendet, wie in der Datenschutzerklärung beschrieben.",
         "submit": "Anfrage senden", "sending": "Wird gesendet …", "required": "Pflichtfeld",
         "err_name": "Bitte geben Sie Ihren Namen ein.", "err_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.", "err_message": "Bitte beschreiben Sie Ihr Projekt kurz.", "err_consent": "Bitte bestätigen Sie Ihr Einverständnis, damit wir antworten können.", "err_service": "Bitte wählen Sie mindestens eine Option.",
         "ok_h": "Vielen Dank. Ihre Anfrage wurde gesendet.", "ok_p": "Wir melden uns per E-Mail mit den nächsten Schritten.",
@@ -92,3 +92,29 @@ UI = {
     "placeholder_note": "رابطے کی تفصیلات کی تصدیق جاری ہے۔",
 },
 }
+
+
+# ---- Strings added with the page templates ----------------------------------
+_EXTRA = {
+    "en": {"premium": "Premium partnership", "updated": "Last updated", "ind_needs": "What usually matters most",
+           "ind_services": "Services that fit",
+           "svc_extra": {"approach": "Our approach", "related_h2": "Services that work well together"},
+           "form_extra": {"setup_h": "This form is being connected", "setup_p": "Enquiries can't be sent from this form yet. Please use the direct contact options on this page.",
+                          "book_now": "Pick a time for a call"}},
+    "de": {"premium": "Premium-Partnerschaft", "updated": "Zuletzt aktualisiert", "ind_needs": "Was meist am wichtigsten ist",
+           "ind_services": "Passende Leistungen",
+           "svc_extra": {"approach": "Unser Vorgehen", "related_h2": "Leistungen, die gut zusammenpassen"},
+           "form_extra": {"setup_h": "Dieses Formular wird gerade angebunden", "setup_p": "Über dieses Formular können noch keine Anfragen gesendet werden. Bitte nutzen Sie die direkten Kontaktmöglichkeiten auf dieser Seite.",
+                          "book_now": "Termin auswählen"}},
+    "ur": {"premium": "پریمیم پارٹنرشپ", "updated": "آخری بار اپ ڈیٹ", "ind_needs": "عام طور پر سب سے اہم کیا ہوتا ہے",
+           "ind_services": "موزوں سروسز",
+           "svc_extra": {"approach": "ہمارا طریقۂ کار", "related_h2": "سروسز جو ساتھ مل کر بہتر کام کرتی ہیں"},
+           "form_extra": {"setup_h": "یہ فارم ابھی جوڑا جا رہا ہے", "setup_p": "اس فارم سے ابھی پیغام نہیں بھیجا جا سکتا۔ براہِ کرم اس صفحے پر دیے گئے براہِ راست رابطے کے ذرائع استعمال کریں۔",
+                          "book_now": "کال کے لیے وقت چنیں"}},
+}
+for _l, _x in _EXTRA.items():
+    _u = UI[_l]
+    for _k in ("premium", "updated", "ind_needs", "ind_services"):
+        _u[_k] = _x[_k]
+    _u["svc"].update(_x["svc_extra"])
+    _u["form"].update(_x["form_extra"])

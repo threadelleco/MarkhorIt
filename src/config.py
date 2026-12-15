@@ -8,24 +8,27 @@ the site is published. `python3 src/build.py --check` lists what is left.
 # your own domain (for example "https://markhorit.com").
 BASE_URL = "https://threadelleco.github.io/MarkhorIt"
 
-BRAND = "Markhor IT"
+BRAND = "Markhor IT Solution"
+BRAND_SHORT = "MIT"
 
 # ---- Business details -------------------------------------------------------
 # Leave a value as None to hide it on the site. Strings that start with
 # "PLACEHOLDER" are shown with a visible "to be confirmed" label.
-EMAIL = "PLACEHOLDER: enquiry email"          # e.g. "hello@markhorit.com"
+EMAIL = "andrewjhon831@gmail.com"              # shown on the site; the form sends enquiries here
 PHONE = None                                   # e.g. "+92 300 0000000" (shown and used for tel: links)
 WHATSAPP = None                                # digits only with country code, e.g. "923000000000"
-LOCATION = "PLACEHOLDER: country / city"     # e.g. "Lahore, Pakistan · working worldwide"
-LEGAL_NAME = "PLACEHOLDER: legal business name"
+LOCATION = "Pakistan"                          # e.g. "Lahore, Pakistan"
+CONTACT_PERSON = "Andrew Jhon"
+LEGAL_NAME = "Andrew Jhon"                     # person or registered company behind the brand
 LEGAL_ADDRESS = "PLACEHOLDER: registered business address"
-LEGAL_COUNTRY = "PLACEHOLDER: country whose law applies"
+LEGAL_COUNTRY = "Pakistan"
 
 # ---- Integrations (need your approval before they are switched on) ----------
 # Form service endpoint that accepts a POST with JSON (Formspree, Web3Forms,
 # a GoHighLevel inbound webhook, ...). None = the form opens the visitor's
 # email app with every answer filled in, addressed to EMAIL.
 FORM_ENDPOINT = None
+FORM_PROVIDER = None                           # name shown in the privacy policy, e.g. "Formspree, Inc. (USA)"
 # Public scheduling link (Calendly, Cal.com, GoHighLevel calendar). None = the
 # "Book a Strategy Call" button opens the contact form with "Strategy call" selected.
 BOOKING_URL = None
