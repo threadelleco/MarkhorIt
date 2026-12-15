@@ -200,7 +200,7 @@ def header(ctx, page, active):
 <div class="lang-hint" id="lang-hint" hidden></div>
 <header class="site-header"><div class="wrap nav">
 <a class="logo" href="{ctx.u("")}" aria-label="{CFG.BRAND}, {E(nav["home"])}">{logo_mark("lmh")}<span>Markhor <b>IT</b> <span class="sol">Solution</span></span></a>
-<nav aria-label="Main"><ul class="menu" id="menu-{ctx.lang}">{menu}</ul></nav>
+<nav aria-label="{ {"de": "Hauptmenü", "ur": "مرکزی مینو"}.get(ctx.lang, "Main") }"><ul class="menu" id="menu-{ctx.lang}">{menu}</ul></nav>
 <div class="nav-tools">{lang_switch(ctx, page)}<a class="btn btn-primary on-dark btn-sm" href="{book_href(ctx)}"{book_attrs()}>{E(ui["cta_book"])}</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu-{ctx.lang}" aria-label="{E(ui["menu_open"])}" data-open="{E(ui["menu_open"])}" data-close="{E(ui["menu_close"])}">{icon("menu")}</button></div>
 </div></header>'''
