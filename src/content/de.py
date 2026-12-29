@@ -12,7 +12,7 @@ HOME = {
     "hero": {
         "kicker": "Partner für Technologie & Wachstum",
         "h1": "Smarter bauen. Schneller automatisieren. Grenzenlos wachsen.",
-        "sub": "Ihr Partner für Technologie und Wachstum für die nächste Generation von Unternehmen. Wir verbinden individuelle Technologie, intelligente Automatisierung und leistungsorientiertes Marketing – damit Sie mehr Chancen gewinnen, schlanker arbeiten und mit Zuversicht skalieren.",
+        "sub": "Websites und Software, CRM- und KI-Automatisierung und Marketing aus einer Hand, damit Sie mehr Kunden gewinnen und weniger Zeit mit Handarbeit verlieren.",
         "cta1": "Kostenloses Strategiegespräch buchen",
         "cta2": "Unsere Lösungen entdecken",
         "points": ["Kostenloses, unverbindliches Strategiegespräch", "Klarer Umfang und Angebot vor Projektstart", "Code, Daten und Konten gehören Ihnen"],
@@ -146,7 +146,7 @@ SERVICES_HUB = {
     "desc": "Leistungen von Markhor IT Solution: Web- und Softwareentwicklung, CRM- und KI-Automatisierung, Ads, SEO, AEO/GEO und langfristige Wachstumspartnerschaften.",
     "kicker": "Leistungen",
     "h1": "Alles, was Sie zum Bauen, Automatisieren und Wachsen brauchen",
-    "sub": "Wählen Sie eine einzelne Leistung oder kombinieren Sie mehrere zu einem vernetzten System. Jede Leistungsseite zeigt, welche Probleme wir lösen, was Sie bekommen und wie wir arbeiten.",
+    "sub": "Wählen Sie eine einzelne Leistung oder kombinieren Sie mehrere zu einem vernetzten System.",
     "journeys_h2": "Nicht sicher, wo Sie anfangen sollen?",
     "journeys": [
         {"t": "Ich brauche eine Website", "d": "Eine schnelle, professionelle Website, die Besucher zu Anfragen macht.", "slug": "website-development"},

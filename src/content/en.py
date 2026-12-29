@@ -12,7 +12,7 @@ HOME = {
     "hero": {
         "kicker": "Technology & growth partner",
         "h1": "Build Smarter. Automate Faster. Grow Without Limits.",
-        "sub": "Your technology and growth partner for the next generation of business. We combine custom technology, intelligent automation and performance-driven marketing so you win more opportunities, run leaner operations and scale with confidence.",
+        "sub": "Websites and software, CRM and AI automation, and marketing from one team, so you win more customers and spend less time on manual work.",
         "cta1": "Book a Free Strategy Call",
         "cta2": "Explore Our Solutions",
         "points": ["Free, no-obligation strategy call", "Clear scope and quote before work starts", "You own your code, data and accounts"],
@@ -147,7 +147,7 @@ SERVICES_HUB = {
     "desc": "Explore Markhor IT Solution services: web and software development, CRM and AI automation, paid ads, SEO, AEO and GEO, and long-term growth partnerships.",
     "kicker": "Services",
     "h1": "Everything you need to build, automate and grow",
-    "sub": "Choose a single service or combine them into one connected system. Every service page explains the problems we solve, what you get and how we work.",
+    "sub": "Choose a single service or combine them into one connected system.",
     "journeys_h2": "Not sure where to start?",
     "journeys": [
         {"t": "I need a website", "d": "A fast, professional site that turns visitors into enquiries.", "slug": "website-development"},

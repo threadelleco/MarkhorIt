@@ -148,9 +148,9 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{CFG.BRAND}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{ctx.abs(page) if page is not None else CFG.BASE_URL + '/'}"><meta property="og:image" content="{og_img}">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{CFG.BRAND}">
 <meta property="og:locale" content="{ui["locale"]}">{og_alt}
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{og_img}">
 <meta name="theme-color" content="#080E1C">
 <link rel="icon" href="{ctx.a("favicon.svg")}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{ctx.a("apple-touch-icon.png")}">
@@ -194,7 +194,7 @@ def header(ctx, page, active):
             f'<div class="mega" id="mega-{ctx.lang}">{cols}<div class="all"><a class="link-ar" href="{ctx.u("services/")}">'
             f'{E(ui["all_services"])} {ar()}</a></div></div></li>')
     menu = (item("home", "") + item("about", "about/") + mega + item("work", "work/") +
-            item("industries", "industries/") + item("insights", "insights/") + item("contact", "contact/") +
+            item("industries", "industries/") + item("contact", "contact/") +
             f'<li class="menu-cta"><a class="btn btn-primary on-dark" href="{book_href(ctx)}"{book_attrs()}>{E(ui["cta_book"])}</a></li>')
     return f'''<a class="skip" href="#main">{E(ui["skip"])}</a>
 <div class="lang-hint" id="lang-hint" hidden></div>
@@ -230,7 +230,7 @@ def footer(ctx, page):
     svc = "".join(f'<li><a href="{ctx.u(f"services/{c}/")}">{E(C.CATEGORIES[c]["name"])}: {E(C.CATEGORIES[c]["label"])}</a></li>' for c in ORDER)
     svc += f'<li><a href="{ctx.u("services/long-term-growth-partnership/")}">{E(ctx.svc("long-term-growth-partnership")["name"])}</a></li>'
     company = "".join(f'<li><a href="{ctx.u(p)}">{E(nav[k])}</a></li>' for k, p in
-                      [("about", "about/"), ("work", "work/"), ("industries", "industries/"), ("insights", "insights/"), ("contact", "contact/")])
+                      [("about", "about/"), ("work", "work/"), ("industries", "industries/"), ("contact", "contact/")])
     legal = "".join(f'<li><a href="{ctx.u(k + "/")}">{E(f[lk])}</a></li>' for k, lk in
                     [("privacy", "privacy"), ("terms", "terms"), ("cookies", "cookies"), ("legal-notice", "impressum")])
     social = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener me">{E(n)}</a></li>' for n, u in CFG.SOCIAL.items())
@@ -283,11 +283,14 @@ def crumbs(ctx, trail):
 
 
 def org_ld(ctx):
-    org = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{CFG.BASE_URL}/#org",
-           "name": CFG.BRAND, "url": f"{CFG.BASE_URL}/", "logo": f"{CFG.BASE_URL}/assets/img/logo-512.png",
-           "description": ctx.C.SITE["tagline"]}
+    logo = f"{CFG.BASE_URL}/assets/img/logo-512.png"
+    org = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": f"{CFG.BASE_URL}/#org",
+           "name": CFG.BRAND, "alternateName": "MIT", "url": f"{CFG.BASE_URL}/", "logo": logo, "image": logo,
+           "description": ctx.C.SITE["tagline"], "areaServed": "Worldwide", "knowsLanguage": ["en", "de", "ur"]}
     if CFG.EMAIL and not PH(CFG.EMAIL):
         org["email"] = CFG.EMAIL
+        org["contactPoint"] = {"@type": "ContactPoint", "contactType": "customer service", "email": CFG.EMAIL,
+                               "availableLanguage": ["English", "German", "Urdu"]}
     if CFG.PHONE and not PH(CFG.PHONE):
         org["telephone"] = CFG.PHONE
     parts = getattr(CFG, "ADDRESS_PARTS", None)
@@ -329,7 +332,14 @@ def faq_block(faqs):
 def svc_card(ctx, slug, tag="h3"):
     s = ctx.svc(slug)
     prem = f'<span class="badge premium">{icon("star")}{E(ctx.ui["premium"])}</span>' if s.get("premium") else ""
-    return (f'<a class="card rv" href="{ctx.u(f"services/{slug}/")}"><span class="ic">{icon(s["icon"])}</span>{prem}'
+    photo = f"assets/img/services/{slug}.webp"
+    if os.path.exists(os.path.join(ROOT, photo)):
+        top = (f'<img class="card-img" src="{ctx.a(photo)}" alt="{E(s.get("photo_alt", s["name"]))}" width="800" height="500" '
+               f'loading="lazy" decoding="async">')
+        cls = "card has-img rv"
+    else:
+        top, cls = f'<span class="ic">{icon(s["icon"])}</span>', "card rv"
+    return (f'<a class="{cls}" href="{ctx.u(f"services/{slug}/")}">{top}{prem}'
             f'<{tag}>{E(s["name"])}</{tag}><p>{E(s["short"])}</p><span class="link-ar">{E(ctx.ui["learn_more"])} {ar()}</span></a>')
 
 
@@ -393,10 +403,9 @@ def render_home(ctx):
 </div></section>'''
 
     it = H["intro"]
-    pill = "".join(f'<li><a class="chip" href="{ctx.u(f"services/{c}/")}">{E(C.CATEGORIES[c]["name"])}: {E(C.CATEGORIES[c]["label"])}</a></li>' for c in ORDER)
     intro = f'''<section class="section light"><div class="wrap"><div class="grid g2 intro">
 <div class="rv"><p class="kicker">{E(it["kicker"])}</p><h2>{E(it["h2"])}</h2></div>
-<div class="rv"><p class="sub">{E(it["p"])}</p><ul class="chips" style="margin-top:24px">{pill}</ul></div>
+<div class="rv"><p class="sub">{E(it["p"])}</p></div>
 </div></div></section>'''
 
     ch = H["challenges"]
@@ -433,27 +442,17 @@ def render_home(ctx):
     pr = H["process"]
     proc = f'<section class="section light"><div class="wrap">{shead(pr["kicker"], pr["h2"], pr["sub"])}{process_steps(ctx)}</div></section>'
 
-    wk = H["work"]
-    work = (f'<section class="section white"><div class="wrap"><div class="head-row">{shead(wk["kicker"], wk["h2"], wk["sub"])}'
-            f'<a class="link-ar" href="{ctx.u("work/")}">{E(wk["all"])} {ar()}</a></div><div class="grid g3">' +
-            "".join(project_card(ctx, p, short=True) for p in C.WORK["projects"]) + "</div></div></section>")
-
     tc = H["tech"]
     groups = "".join(f'<div class="tech-group rv"><h3>{E(g["t"])}</h3><ul class="chips">' +
                      "".join(f'<li class="chip">{E(t)}</li>' for t in g["items"]) + "</ul></div>" for g in tc["groups"])
     tech = f'<section class="section dark"><div class="wrap">{shead(tc["kicker"], tc["h2"])}<div class="grid g3">{groups}</div><p class="fine">{E(tc["note"])}</p></div></section>'
-
-    ts = H["testimonials"]
-    testi = f'''<section class="section light"><div class="wrap"><div class="card testi rv">
-<span class="ic">{icon("quote")}</span><div><p class="kicker">{E(ts["kicker"])}</p><h2>{E(ts["h2"])}</h2><p class="sub">{E(ts["p"])}</p>
-<p style="margin-top:20px"><a class="link-ar" href="{ctx.u("contact/")}#start">{E(ts["cta"])} {ar()}</a></p></div></div></div></section>'''
 
     fq = H["faq"]
     faq = f'<section class="section white"><div class="wrap">{shead(fq["kicker"], fq["h2"], center=True)}{faq_block(C.FAQS)}</div></section>'
 
     cta = cta_band(ctx, H["cta"]["h2"], H["cta"]["p"], dark_section=True)
 
-    body = hero + intro + chal + sol + feat + why + inds + proc + work + tech + testi + faq + cta
+    body = hero + intro + chal + sol + feat + why + inds + proc + tech + faq + cta
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": CFG.BRAND, "url": ctx.abs(""),
             "inLanguage": ctx.lang, "publisher": {"@id": f"{CFG.BASE_URL}/#org"}}
     return page_html(ctx, H["title"], H["desc"], "", "home", body, [org_ld(ctx), site, faq_ld(C.FAQS)])
@@ -562,7 +561,7 @@ def render_service(ctx, slug):
     body = hero + main + related + cta_band(ctx, sv["cta_h2"], sv["cta_p"], dark_section=False)
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"],
               "description": s["desc"], "url": ctx.abs(page), "inLanguage": ctx.lang,
-              "provider": {"@id": f"{CFG.BASE_URL}/#org"}, "category": cat["label"]}
+              "provider": {"@id": f"{CFG.BASE_URL}/#org"}, "category": cat["label"], "areaServed": "Worldwide"}
     return page_html(ctx, s["title"], s["desc"], page, "services", body, [org_ld(ctx), ld, svc_ld, faq_ld(s["faqs"])])
 
 
@@ -575,9 +574,12 @@ def render_about(ctx):
     body += (f'<section class="section dark"><div class="wrap">{shead(ui["nav"]["about"], A["mission_h2"])}<div class="grid g4">' +
              "".join(f'<div class="card rv"><span class="num">0{i}</span><h3>{E(b["t"])}</h3><p>{E(b["d"])}</p></div>' for i, b in enumerate(A["beliefs"], 1)) +
              "</div></div></section>")
-    team_p = txt(ctx, A["team_p"]) if PH(A["team_p"]) else E(A["team_p"])
-    body += (f'<section class="section white"><div class="wrap grid g2"><div class="rv"><h2>{E(A["team_h2"])}</h2><p class="sub" style="margin-top:16px">{team_p}</p></div>'
-             f'<div class="rv"><h2>{E(A["global_h2"])}</h2><p class="sub" style="margin-top:16px">{E(A["global_p"])}</p></div></div></section>')
+    glob = f'<div class="rv"><h2>{E(A["global_h2"])}</h2><p class="sub" style="margin-top:16px">{E(A["global_p"])}</p></div>'
+    if PH(A["team_p"]):
+        body += f'<section class="section white"><div class="wrap">{glob}</div></section>'
+    else:
+        body += (f'<section class="section white"><div class="wrap grid g2"><div class="rv"><h2>{E(A["team_h2"])}</h2>'
+                 f'<p class="sub" style="margin-top:16px">{E(A["team_p"])}</p></div>{glob}</div></section>')
     body += f'<section class="section light"><div class="wrap">{shead(C.HOME["process"]["kicker"], C.HOME["process"]["h2"])}{process_steps(ctx)}</div></section>'
     body += cta_band(ctx, C.HOME["cta"]["h2"], C.HOME["cta"]["p"], dark_section=False)
     about_ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": A["title"], "url": ctx.abs("about/"),
@@ -590,8 +592,6 @@ def render_work(ctx):
     cr, ld = crumbs(ctx, [(ui["nav"]["work"], "work/")])
     body = page_hero(ctx, cr, W["kicker"], W["h1"], W["sub"])
     body += '<section class="section light"><div class="wrap"><div class="grid g3">' + "".join(project_card(ctx, p, tag="h2") for p in W["projects"]) + "</div></div></section>"
-    body += (f'<section class="section white"><div class="wrap grid g2"><div><h2>{E(W["template_h2"])}</h2></div>'
-             f'<div>{checks(W["template"])}</div></div></section>')
     body += cta_band(ctx, W["share_h2"], ui["svc"]["cta_p"], dark_section=False)
     return page_html(ctx, W["title"], W["desc"], "work/", "work", body, [org_ld(ctx), ld])
 
@@ -609,16 +609,6 @@ def render_industries(ctx):
                  f'</div></section>')
     body += rows + cta_band(ctx, ui["svc"]["cta_h2"], ui["svc"]["cta_p"], dark_section=True)
     return page_html(ctx, I["title"], I["desc"], "industries/", "industries", body, [org_ld(ctx), ld])
-
-
-def render_insights(ctx):
-    C, ui, N = ctx.C, ctx.ui, ctx.C.INSIGHTS
-    cr, ld = crumbs(ctx, [(ui["nav"]["insights"], "insights/")])
-    body = page_hero(ctx, cr, N["kicker"], N["h1"], N["sub"], ctas=False)
-    cards = "".join(f'<div class="card rv"><span class="badge">{E(N["soon"])}</span><h2 class="h3">{E(c["t"])}</h2><p>{E(c["d"])}</p></div>' for c in N["categories"])
-    body += f'<section class="section light"><div class="wrap"><div class="grid g3">{cards}</div><p class="sub" style="margin-top:40px">{E(N["notify"])}</p></div></section>'
-    body += cta_band(ctx, C.HOME["cta"]["h2"], C.HOME["cta"]["p"], dark_section=False)
-    return page_html(ctx, N["title"], N["desc"], "insights/", "insights", body, [org_ld(ctx), ld])
 
 
 def form_html(ctx):
@@ -741,7 +731,7 @@ def redirect_stub(target_rel, target_abs):
 # ---------------------------------------------------------------------------
 def all_pages():
     pages = ["", "about/", "services/"] + [f"services/{c}/" for c in ORDER] + [f"services/{s}/" for s in ALL_SLUGS]
-    pages += ["work/", "industries/", "insights/", "contact/"] + [f"{k}/" for k in LEGAL_KEYS]
+    pages += ["work/", "industries/", "contact/"] + [f"{k}/" for k in LEGAL_KEYS]
     return pages
 
 
@@ -802,7 +792,7 @@ def build():
             P(f"services/{s}/", render_service, s)
         P("work/", render_work)
         P("industries/", render_industries)
-        P("insights/", render_insights)
+        write(f"{lang_prefix(lang)}insights/index.html", redirect_stub("../", f"{CFG.BASE_URL}/{lang_prefix(lang)}"), manifest)
         P("contact/", render_contact)
         for k in LEGAL_KEYS:
             P(f"{k}/", render_legal, k)
