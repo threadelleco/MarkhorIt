@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 import config as CFG  # noqa: E402
 from i18n import UI  # noqa: E402
 from icons import icon, logo_mark, INDUSTRY_ICONS  # noqa: E402
+from content.photo_alt import ALT as PHOTO_ALT  # noqa: E402
 
 E = html.escape
 PH = CFG.is_placeholder
@@ -334,7 +335,7 @@ def svc_card(ctx, slug, tag="h3"):
     prem = f'<span class="badge premium">{icon("star")}{E(ctx.ui["premium"])}</span>' if s.get("premium") else ""
     photo = f"assets/img/services/{slug}.webp"
     if os.path.exists(os.path.join(ROOT, photo)):
-        top = (f'<img class="card-img" src="{ctx.a(photo)}" alt="{E(s.get("photo_alt", s["name"]))}" width="800" height="500" '
+        top = (f'<img class="card-img" src="{ctx.a(photo)}" alt="{E(PHOTO_ALT.get(ctx.lang, {}).get(slug) or s.get("photo_alt", s["name"]))}" width="800" height="500" '
                f'loading="lazy" decoding="async">')
         cls = "card has-img rv"
     else:
