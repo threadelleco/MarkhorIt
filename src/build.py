@@ -147,6 +147,7 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
     og_img = f"{CFG.BASE_URL}/assets/img/og.jpg"
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{UI[l]["locale"]}">' for l in LANGS if l != ctx.lang)
     font = "noto-nastaliq-urdu-arabic-400-normal" if ctx.lang == "ur" else "inter-latin-400-normal"
+    head_font = "" if ctx.lang == "ur" else f'\n<link rel="preload" href="{ctx.a("assets/fonts/archivo-latin-wdth-normal.woff2")}" as="font" type="font/woff2" crossorigin>'
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     return f'''<!doctype html>
@@ -167,10 +168,12 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
 <link rel="icon" href="{ctx.a("favicon.ico")}" sizes="48x48"><link rel="icon" href="{ctx.a("favicon-32.png")}" type="image/png" sizes="32x32">
 <link rel="manifest" href="{ctx.a("site.webmanifest")}">
 <link rel="apple-touch-icon" href="{ctx.a("apple-touch-icon.png")}">
-<link rel="preload" href="{ctx.a(f"assets/fonts/{font}.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{ctx.a(f"assets/fonts/{font}.woff2")}" as="font" type="font/woff2" crossorigin>{head_font}
 <link rel="stylesheet" href="{ctx.a("assets/css/main.css")}?v={asset_hash("assets/css/main.css")}">
+<link rel="stylesheet" href="{ctx.a("assets/css/theme-3030.css")}?v={asset_hash("assets/css/theme-3030.css")}">
 <script>document.documentElement.classList.add("js");setTimeout(function(){{if(!window.MK_READY)document.documentElement.classList.add("rv-off")}},2500)</script>
 <script src="{ctx.a("assets/js/main.js")}?v={asset_hash("assets/js/main.js")}" defer></script>
+<script src="{ctx.a("assets/js/space.js")}?v={asset_hash("assets/js/space.js")}" defer></script>
 {ld}
 </head>'''
 

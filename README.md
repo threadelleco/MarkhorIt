@@ -50,3 +50,10 @@ Run `python3 src/build.py --check`. As of 15 December 2026: business address for
 ## Old URLs
 
 `about.html`, `services.html`, `work.html`, `contact.html`, `privacy.html`, `terms.html` and `cookies.html` redirect to the new folder URLs.
+
+## Theme
+
+The "3030 Horizon" look lives in `assets/css/theme-3030.css` (loaded after `main.css`) and
+`assets/js/space.js` (WebGL background and motion, deferred). They change the look only; the
+page HTML from `src/build.py` stays the same apart from the two tags in the head. Archivo is
+self-hosted in `assets/fonts/` (SIL Open Font License, `OFL-Archivo.txt`).

@@ -1,0 +1,208 @@
+/* =========================================================================
+   Markhor IT "3030 Horizon" theme. Loaded after main.css; changes the look only.
+   One dark ground over a fixed WebGL background drawn by assets/js/space.js.
+   ========================================================================= */
+
+/* ---- Archivo, self-hosted (SIL Open Font License, see assets/fonts/OFL-Archivo.txt) ---- */
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;
+  src:url(../fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(../fonts/archivo-latin-wdth-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;
+  src:url(../fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations"),url(../fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");
+  unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---- Tokens ---- */
+:root{
+  --x-ground:#04040a;--x-ink:#f1f3fa;--x-mute:#a3a9bf;--x-dim:#6c7288;--x-line:rgba(241,243,250,.14);
+  --x-glass:rgba(10,10,24,.55);--x-glass-solid:rgba(8,8,20,.96);--x-ice:#9fd9ff;--x-vio:#8a76ff;
+  --font-head:Archivo,Inter,system-ui,sans-serif;
+  --grad:linear-gradient(120deg,var(--x-ice),var(--x-vio));
+  --shadow-1:none;--shadow-2:0 24px 60px -24px rgba(0,0,0,.6);
+  --r-lg:20px;
+  interpolate-size:allow-keywords;
+}
+/* every surface reads as the same dark ground */
+:root,.light,.white,.dark,.dark.alt,.hero,.page-hero,.cta-band,.retainer,.dark-card{
+  --bg:var(--x-ground);--surface:var(--x-glass);--text:var(--x-ink);--text-2:var(--x-mute);
+  --line:var(--x-line);--accent-text:var(--x-ice);--link:var(--x-ice)}
+html{color-scheme:dark;background:var(--x-ground)}
+html.no-webgl{background:radial-gradient(120% 60% at 50% 110%,#3a2f8f 0,#14132e 40%,var(--x-ground) 70%) fixed var(--x-ground)}
+body{background:transparent;color:var(--x-ink)}
+#space{position:fixed;inset:0;inline-size:100%;block-size:100%;z-index:-1;display:block;pointer-events:none}
+.light,.white,.dark,.dark.alt,.hero,.page-hero{background:transparent;color:var(--x-ink)}
+.hero::before,.hero::after,.page-hero::before{display:none}
+:focus-visible{outline-color:var(--x-ice)}
+.dark :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.site-header :focus-visible,.site-footer :focus-visible{outline-color:var(--x-ice)}
+.skip{background:var(--x-ink);color:var(--x-ground)}
+
+/* ---- Type: Archivo wide headings (Urdu keeps Noto Nastaliq exactly as before) ---- */
+html:not([lang="ur"]) :is(h1,h2,h3,h4){font-family:var(--font-head);font-stretch:125%;letter-spacing:-.035em;line-height:1.02}
+html:not([lang="ur"]) :is(h1,h2){font-weight:800}
+html:not([lang="ur"]) :is(h3,h4){font-weight:700;letter-spacing:-.01em;line-height:1.2}
+html:not([lang="ur"]) .hero h1{font-size:clamp(2.4rem,1.2rem + 4.6vw,5rem);line-height:.98;letter-spacing:-.045em}
+html:not([lang="ur"]) .page-hero h1{font-size:clamp(2.1rem,1.3rem + 3vw,4rem)}
+html[lang="de"] :is(h1,h2,h3){hyphens:auto;overflow-wrap:break-word}
+html:not([lang="ur"]) .logo,html:not([lang="ur"]) .step::before,html:not([lang="ur"]) .num{font-stretch:125%}
+.hero h1 .grad,.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub,.hero .sub,.page-hero .sub{color:var(--x-mute)}
+.kicker{color:var(--x-ice)}
+.kicker::before{background:var(--grad)}
+.crumbs a{color:var(--x-mute)} .crumbs a:hover{color:var(--x-ink)}
+
+/* ---- Buttons ---- */
+.btn-primary,.dark .btn-primary,.btn-primary.on-dark{background:var(--x-ink);color:var(--x-ground);box-shadow:none;border-color:transparent}
+.btn-primary:hover,.dark .btn-primary:hover,.btn-primary.on-dark:hover{background:#fff;color:var(--x-ground);transform:translateY(-2px)}
+.btn-ghost,.dark .btn-ghost,.hero .btn-ghost,.page-hero .btn-ghost,.cta-band .btn-ghost{color:var(--x-ink);border-color:var(--x-line);background:rgba(4,4,10,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-ghost:hover,.dark .btn-ghost:hover,.hero .btn-ghost:hover,.page-hero .btn-ghost:hover,.cta-band .btn-ghost:hover{border-color:var(--x-ink);background:rgba(4,4,10,.45)}
+.link-ar{color:var(--x-ice)}
+
+/* ---- Header: clear at the top, blurred bar after scrolling ---- */
+.site-header{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .4s,border-color .4s,backdrop-filter .4s}
+.site-header.solid{background:rgba(4,4,10,.72);border-bottom-color:var(--x-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.menu a,.menu button.mlink,.menu .mtoggle{color:var(--x-mute)}
+.menu a:hover,.menu button.mlink:hover,.menu a[aria-current="page"],.menu .mtoggle:hover{color:var(--x-ink);background:rgba(241,243,250,.07)}
+.mega,.lang ul{background:var(--x-glass-solid);border-color:var(--x-line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.mega h3{color:var(--x-ice)} .mega li a,.lang a{color:var(--x-mute)} .mega li a:hover,.lang a:hover,.lang a[aria-current="true"]{color:var(--x-ink);background:rgba(241,243,250,.07)}
+.mega .all{border-top-color:var(--x-line)}
+.lang summary,.burger{border-color:var(--x-line);background:rgba(4,4,10,.3)}
+@media (max-width:1240px){.menu{background:var(--x-glass-solid);border-top-color:var(--x-line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+
+/* ---- Glass cards with a rotating light edge on hover ---- */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes x-spin{to{--a:360deg}}
+.card,.dark .card{background:var(--x-glass);border:1px solid var(--x-line);border-radius:20px;box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.card::before,a.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 70%,var(--x-ice) 85%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.card:hover::before,a.card:hover::before{opacity:1;animation:x-spin 3s linear infinite}
+a.card:hover{box-shadow:var(--shadow-2);border-color:var(--x-line)}
+.card p{color:var(--x-mute)}
+.ic,.dark .ic{background:rgba(159,217,255,.08);color:var(--x-ice);border:1px solid var(--x-line)}
+.num{color:var(--x-ice)}
+.badge,.dark .badge,.page-hero .badge{background:rgba(138,118,255,.14);color:#cfc6ff;border-color:rgba(138,118,255,.4)}
+.badge.premium{background:linear-gradient(120deg,rgba(159,217,255,.16),rgba(138,118,255,.26));color:var(--x-ink);border-color:rgba(166,140,255,.5)}
+.card-img{background:rgba(241,243,250,.04)}
+/* service cards tilt a little under the pointer (space.js sets --rx/--ry) */
+@media (hover:hover) and (pointer:fine){
+  a.card.has-img{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .25s ease,box-shadow .25s,border-color .25s}
+  a.card.has-img:hover{--ty:-4px}
+}
+
+/* ---- Hero diagram ---- */
+.node{background:var(--x-glass);border-color:var(--x-line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.node i{background:rgba(159,217,255,.1);color:var(--x-ice)}
+.node.core{background:linear-gradient(140deg,rgba(159,217,255,.16),rgba(138,118,255,.3));border-color:rgba(166,140,255,.5)}
+.system .wires circle,.system .wires line{stroke:rgba(159,217,255,.35)}
+
+/* ---- Build / Automate / Grow pillars: a light pulse flows across ---- */
+.x-pillars{position:relative}
+.x-pillars>.x-pulse{position:absolute;top:-1px;inset-inline-start:6%;inline-size:120px;block-size:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--x-ice),transparent);filter:blur(1px);opacity:0;pointer-events:none;z-index:2}
+.x-pillars.x-on>.x-pulse{opacity:1;animation:x-flow 4s linear infinite}
+@keyframes x-flow{from{inset-inline-start:6%}to{inset-inline-start:calc(94% - 120px)}}
+.pillar li::before{background:var(--grad)}
+.pillar .label{color:var(--x-ice)}
+@media (max-width:960px){.x-pillars>.x-pulse{display:none}}
+
+/* ---- Intro statement lights up word by word ---- */
+.x-words .w{color:rgba(241,243,250,.18);transition:color .35s}
+.x-words .w.lit{color:var(--x-ink)}
+
+/* ---- Process: steps light up in order while a line fills ---- */
+.steps.x-proc{position:relative}
+.steps.x-proc .step::after{display:none}
+.x-track{position:absolute;top:6px;inset-inline:0;block-size:2px;border-radius:2px;background:var(--x-line);pointer-events:none}
+.x-fill{block-size:100%;inline-size:0;border-radius:2px;background:linear-gradient(90deg,var(--x-vio),var(--x-ice));box-shadow:0 0 14px var(--x-ice)}
+[dir="rtl"] .x-fill{background:linear-gradient(270deg,var(--x-vio),var(--x-ice));margin-inline-start:0}
+.step::before{color:var(--x-ice)}
+.steps.x-proc .step::before{color:var(--x-dim);transition:color .4s}
+.steps.x-proc .step h3{color:#8a90a6;transition:color .4s}
+.steps.x-proc .step p{color:var(--x-mute);transition:color .4s}
+.steps.x-proc .step.on::before{color:var(--x-ice)}
+.steps.x-proc .step.on h3{color:var(--x-ink)}
+@media (max-width:640px){
+  .steps.x-proc{padding-inline-start:28px}
+  .x-track{top:0;bottom:0;inset-inline:4px auto;inline-size:2px;block-size:auto}
+  .x-fill{inline-size:100%;block-size:0}
+}
+@media (max-width:960px) and (min-width:641px){.x-track{display:none}}
+.retainer .step::before{color:var(--x-ice)} .retainer .step p{color:var(--x-mute)}
+.mini-steps li::before{background:#06061a;color:var(--x-ice);border:1px solid var(--x-line)}
+.next li::before{background:rgba(241,243,250,.08);color:var(--x-ink)}
+
+/* ---- Tool chips appear one after another ---- */
+.chip{background:rgba(4,4,10,.45);border-color:var(--x-line);color:var(--x-ink);border-radius:10px;transition:opacity .5s,transform .5s,border-color .3s}
+.chip:hover{border-color:var(--x-ice)}
+.js .tech-group .chip{opacity:0;transform:scale(.9);transition-delay:calc(var(--i,0)*45ms)}
+.js .tech-group.in .chip,.rv-off .tech-group .chip{opacity:1;transform:none}
+
+/* ---- FAQ answers open smoothly ---- */
+.faq details{background:var(--x-glass);border-color:var(--x-line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.faq details[open]{border-color:rgba(159,217,255,.4)}
+.faq summary::after{color:var(--x-ice)}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+
+/* ---- Reveal: a short rise with a small stagger (extends .rv/.in) ---- */
+.js .rv{transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .rv.in{transform:none}
+.js a.card.has-img.rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0))}
+/* hero heading rises in once on load */
+@keyframes x-rise{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+@keyframes x-fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.js .hero h1,.js .page-hero h1{animation:x-rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.js .hero .sub,.js .hero .cta-row,.js .hero .ticks{animation:x-fade .9s .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* ---- Bands, panels, forms ---- */
+.cta-band,.retainer,.dark-card{background:var(--x-glass);border:1px solid var(--x-line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cta-band::before{background:radial-gradient(circle,rgba(138,118,255,.3),transparent 65%)}
+.cta-band::after{background:radial-gradient(circle,rgba(159,217,255,.16),transparent 65%)}
+.cta-band p,.retainer p,.dark-card p{color:var(--x-mute)}
+.direct a,.direct div{background:var(--x-glass);border-color:var(--x-line)}
+.direct svg{color:var(--x-ice)}
+.field input,.field select,.field textarea{color:var(--x-ink);background:rgba(4,4,10,.55);border-color:var(--x-line)}
+.field input::placeholder,.field textarea::placeholder{color:#8a90a6}
+.field select option{background:#0b0b1a;color:var(--x-ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--x-ice);box-shadow:0 0 0 4px rgba(159,217,255,.16);background:rgba(4,4,10,.75)}
+.field [aria-invalid="true"]{border-color:#ff8a9a}
+.field .msg{color:#ff9aa8}
+.opts span{background:rgba(4,4,10,.45);border-color:var(--x-line);color:var(--x-ink)}
+.opts input:checked+span{background:var(--x-ink);color:var(--x-ground);border-color:var(--x-ink)}
+.opts input:focus-visible+span{outline-color:var(--x-ice)}
+.consent{color:var(--x-mute)} .consent input{accent-color:var(--x-ice)}
+.alert.ok{background:rgba(15,143,95,.16);color:#9be7c4;border-color:rgba(155,231,196,.4)}
+.alert.err{background:rgba(192,40,61,.18);color:#ffb3bf;border-color:rgba(255,179,191,.4)}
+.alert.info{background:rgba(138,118,255,.16);color:#d6cfff;border-color:rgba(214,207,255,.4)}
+.note-box{background:rgba(255,200,80,.1);border-color:rgba(255,210,122,.45);color:#ffe3a3}
+.prose p,.prose li{color:var(--x-mute)}
+.side-nav a{color:var(--x-mute)}
+.side-nav a:hover{background:rgba(241,243,250,.06);color:var(--x-ink)}
+.side-nav a[aria-current="page"]{background:rgba(159,217,255,.1);color:var(--x-ice)}
+.toc a{color:var(--x-mute);border-color:var(--x-line)} .toc a:hover{color:var(--x-ink);border-color:var(--x-ink)}
+.proj .art{background:linear-gradient(140deg,rgba(17,17,40,.7),rgba(4,4,10,.7))}
+.proj .art-ic{background:rgba(159,217,255,.1);border-color:rgba(159,217,255,.3);color:var(--x-ice)}
+
+/* ---- Footer ---- */
+.site-footer{background:rgba(4,4,10,.88);border-top-color:var(--x-line);color:var(--x-mute);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fgrid h2{color:var(--x-ink)} .fgrid a{color:var(--x-mute)} .fgrid a:hover{color:var(--x-ink)}
+.fbottom{border-top-color:var(--x-line)}
+
+/* ---- Reduced motion: everything still, all content visible ---- */
+@media (prefers-reduced-motion:reduce){
+  .js .hero h1,.js .page-hero h1,.js .hero .sub,.js .hero .cta-row,.js .hero .ticks{animation:none}
+  .card:hover::before,a.card:hover::before{animation:none}
+  .x-pillars>.x-pulse{display:none}
+  .x-words .w{color:inherit}
+  .js .tech-group .chip{opacity:1;transform:none}
+  .steps.x-proc .step::before{color:var(--x-ice)} .steps.x-proc .step h3{color:var(--x-ink)}
+  a.card.has-img{transform:none}
+  .faq details::details-content{transition:none}
+}
+
+/* ---- Print: plain black on white ---- */
+@media print{
+  html,body{background:#fff!important;color:#000}
+  :root,.light,.white,.dark,.hero,.page-hero{--text:#000;--text-2:#333;color:#000}
+  #space{display:none}
+  .card,.faq details{background:#fff;border-color:#ccc}
+  .x-words .w{color:#000}
+}
