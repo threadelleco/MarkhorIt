@@ -236,3 +236,13 @@ html:not([lang="ur"]) .hero h1{font-size:clamp(2.1rem,.9rem + 2.9vw,3.6rem);line
 .hero .ticks{margin-top:var(--s-5)}
 [lang="ur"] .hero h1{font-size:clamp(1.9rem,1.1rem + 2.2vw,3.1rem)}
 @media (max-width:960px){.hero-grid>.system{max-inline-size:500px;margin-block-start:var(--s-4)}}
+/* hero text must never sit under the orbit: text above, orbit kept inside its own column, stack earlier */
+.hero-grid>div:first-child{position:relative;z-index:2;min-inline-size:0}
+.hero-grid>.mit-orbit{z-index:1}
+@media (min-width:961px){.hero-grid>.system{inline-size:min(560px,100%);margin-inline:0}}
+html[lang="de"] .hero h1{font-size:clamp(2rem,.8rem + 2.5vw,3.25rem)}
+@media (max-width:1180px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-grid>.system{inline-size:min(520px,100%);margin-inline:auto;margin-block-start:var(--s-5)}
+  .hero h1{max-inline-size:820px}
+}
