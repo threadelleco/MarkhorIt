@@ -23,7 +23,7 @@
     " vec2 q=uv-c;float d=length(q)-R;",
     " vec2 L=normalize(vec2((m.x-.5)*1.6+sin(t*.07)*.3,1.));",
     " float face=dot(normalize(q),L),lit=smoothstep(-.4,1.,face);",
-    " vec3 ice=vec3(.62,.86,1.),vio=vec3(.42,.3,1.),teal=vec3(.2,.8,.75),mag=vec3(.75,.35,.9);",
+    " vec3 ice=vec3(.56,.73,1.),vio=vec3(.06,.41,.97),teal=vec3(.3,.58,1.),mag=vec3(.18,.45,.95);",
     " vec3 col=vec3(.012,.012,.03);",
     " vec2 su=uv+vec2(0.,s*1.6);",
     " col+=stars(su,60.)*vec3(.8,.85,1.)*.8+stars(su*1.3+3.,110.)*.4;",
