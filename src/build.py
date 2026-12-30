@@ -543,10 +543,16 @@ def render_service(ctx, slug):
         secs.append(("retainer", s["retainer"]["h2"]))
     secs += [("process", sv["process"]), ("ideal", sv["ideal"]), ("faqs", sv["faqs"])]
     toc = '<div class="toc">' + "".join(f'<a href="#{k}">{E(t)}</a>' for k, t in secs) + "</div>"
-    hero = (f'<section class="page-hero"><div class="wrap">{cr}<p class="kicker">{E(cat["name"])} · {E(cat["label"])}</p>'
+    photo = f"assets/img/services/{slug}.webp"
+    hero_img = ""
+    if os.path.exists(os.path.join(ROOT, photo)):
+        hero_img = (f'<figure class="svc-hero-img"><img src="{ctx.a(photo)}" alt="{E(PHOTO_ALT.get(ctx.lang, {}).get(slug) or s["name"])}" '
+                    f'width="800" height="450" decoding="async" fetchpriority="high"></figure>')
+    hero = (f'<section class="page-hero"><div class="wrap">{cr}<div class="svc-hero{" has-img" if hero_img else ""}"><div class="svc-hero-text">'
+            f'<p class="kicker">{E(cat["name"])} · {E(cat["label"])}</p>'
             f'{badge}<h1>{E(s["h1"])}</h1><p class="sub">{E(s["intro"])}</p>'
             f'<div class="cta-row"><a class="btn btn-primary on-dark" href="{book_href(ctx)}"{book_attrs()}>{E(ui["cta_book_free"])} {ar()}</a>'
-            f'<a class="btn btn-ghost" href="#deliverables">{E(sv["deliverables"])}</a></div>{toc}</div></section>')
+            f'<a class="btn btn-ghost" href="#deliverables">{E(sv["deliverables"])}</a></div></div>{hero_img}</div>{toc}</div></section>')
 
     blocks = []
     blocks.append(f'<div class="svc-block" id="problems"><h2>{E(sv["problems"])}</h2>{checks(s["problems"], "checks crosses", "x")}</div>')

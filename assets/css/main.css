@@ -438,3 +438,8 @@ fieldset.field{border:0;padding:0;margin:0}
 .card.has-img{padding:0 var(--s-5) var(--s-5);overflow:hidden}
 .card-img{display:block;width:calc(100% + 2*var(--s-5));max-width:none;margin:0 calc(-1*var(--s-5)) var(--s-2);aspect-ratio:16/9;height:auto;object-fit:cover;background:var(--line)}
 .card.has-img .badge.premium{position:absolute;top:var(--s-3);inset-inline-start:var(--s-3)}
+/* service page hero with the service photo */
+.svc-hero.has-img{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);align-items:center}
+.svc-hero-img{margin:0;border-radius:var(--r-lg,20px);overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -24px rgba(0,0,0,.6);aspect-ratio:16/9}
+.svc-hero-img img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+@media (max-width:960px){.svc-hero.has-img{grid-template-columns:1fr}.svc-hero-img{max-inline-size:640px}}
