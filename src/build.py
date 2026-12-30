@@ -170,10 +170,10 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
 <link rel="apple-touch-icon" href="{ctx.a("apple-touch-icon.png")}">
 <link rel="preload" href="{ctx.a(f"assets/fonts/{font}.woff2")}" as="font" type="font/woff2" crossorigin>{head_font}
 <link rel="stylesheet" href="{ctx.a("assets/css/main.css")}?v={asset_hash("assets/css/main.css")}">
-<link rel="stylesheet" href="{ctx.a("assets/css/theme-3030.css")}?v={asset_hash("assets/css/theme-3030.css")}">
+<link rel="stylesheet" href="{ctx.a("assets/css/theme-aurora.css")}?v={asset_hash("assets/css/theme-aurora.css")}">
 <script>document.documentElement.classList.add("js");setTimeout(function(){{if(!window.MK_READY)document.documentElement.classList.add("rv-off")}},2500)</script>
 <script src="{ctx.a("assets/js/main.js")}?v={asset_hash("assets/js/main.js")}" defer></script>
-<script src="{ctx.a("assets/js/space.js")}?v={asset_hash("assets/js/space.js")}" defer></script>
+<script src="{ctx.a("assets/js/aurora.js")}?v={asset_hash("assets/js/aurora.js")}" defer></script>
 {ld}
 </head>'''
 

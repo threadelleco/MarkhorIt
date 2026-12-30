@@ -1,4 +1,4 @@
-/* Markhor IT "3030 Horizon" theme: WebGL background and motion.
+/* Markhor IT "Aurora ridge" theme: WebGL background and motion.
    Adds decoration only; no page text, link or form is added or changed.
    Everything stops under prefers-reduced-motion; without WebGL a CSS gradient is used. */
 (function () {
@@ -15,39 +15,41 @@
     "float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
     "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}",
     "float fbm(vec2 p){return n(p)*.55+n(p*2.03+17.1)*.27+n(p*4.1+31.)*.13+n(p*8.3+5.)*.05;}",
+    "float fbm3(vec2 p){return n(p)*.57+n(p*2.03+17.1)*.29+n(p*4.1+31.)*.14;}",
     "float stars(vec2 p,float q0){vec2 g=floor(p*q0),f=fract(p*q0)-.5;float q=h(g);float d=length(f-(vec2(h(g+3.1),h(g+7.7))-.5)*.7);return smoothstep(.06,0.,d)*step(.93,q)*(.5+.5*sin(t*1.5+q*40.));}",
     "void main(){",
     " vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;",
-    " float away=smoothstep(0.,.2,s),back=smoothstep(.8,.97,s),mid=away*(1.-back);",
-    " vec2 c=vec2(0.,-1.62-2.6*mid-k*.42+sin(t*.05)*.02);float R=1.32;",
-    " vec2 q=uv-c;float d=length(q)-R;",
-    " vec2 L=normalize(vec2((m.x-.5)*1.6+sin(t*.07)*.3,1.));",
-    " float face=dot(normalize(q),L),lit=smoothstep(-.4,1.,face);",
-    " vec3 ice=vec3(.62,.86,1.),vio=vec3(.42,.3,1.),teal=vec3(.2,.8,.75),mag=vec3(.75,.35,.9);",
-    " vec3 col=vec3(.012,.012,.03);",
-    " vec2 su=uv+vec2(0.,s*1.6);",
-    " col+=stars(su,60.)*vec3(.8,.85,1.)*.8+stars(su*1.3+3.,110.)*.4;",
-    " vec3 tint=mix(vio,teal,.5+.5*sin(s*7.));tint=mix(tint,mag,.3*smoothstep(.5,.75,s)*(1.-back));",
-    " float neb=fbm(uv*1.1+vec2(t*.012,s*2.4));neb=pow(neb,3.)*2.2;",
-    " col+=tint*neb*.34*mid;",
-    " float band=exp(-pow((uv.y+.1-sin(uv.x*1.2+s*9.+t*.05)*.12)*3.,2.))*fbm(vec2(uv.x*2.+t*.02,s*3.));",
-    " col+=tint*band*.26*mid;",
-    " if(d>0.){",
-    "  float g1=exp(-d*5.5),g2=exp(-d*26.),g3=exp(-d*90.);",
-    "  vec3 atm=mix(vio,ice,g2);atm=mix(atm,mag,.25*(1.-lit));",
-    "  col+=atm*(g1*.55+g2*.9)*(.25+.75*lit)+vec3(1.)*g3*lit*.9;",
-    " }else{",
-    "  float b=fbm(vec2(q.x*3.+t*.01,q.y*14.))*.5;",
-    "  col=vec3(.02,.025,.05)+vec3(.04,.05,.09)*b+mix(vio,ice,.6)*smoothstep(-.6,.6,face)*exp(d*3.)*.18+ice*exp(d*22.)*lit*.9;",
+    " float away=smoothstep(0.,.2,s),back=smoothstep(.8,.97,s),mid=away*(1.-back),off=mid*.95;",
+    " vec3 col=mix(vec3(.004,.02,.03),vec3(.012,.01,.045),uv.y*.5+.5);",
+    " col+=stars(uv+vec2(0.,s*1.4),70.)*.75*smoothstep(-.3,.3,uv.y+off);",
+    " col+=stars(uv*1.4+vec2(3.,s*2.),120.)*.35;",
+    " float sh=(m.x-.5)*.4+s*1.2;",
+    " float amp=1.-.35*mid;",
+    " for(int i=0;i<3;i++){",
+    "  float fi=float(i);",
+    "  float x=uv.x*(.9+fi*.25)+sh*(1.+fi*.3)+fi*3.7;",
+    "  float y0=-.02+fi*.12-off*(.35+fi*.1)+(fbm3(vec2(x*.9,t*.025+fi+s*2.))-.5)*.7;",
+    "  float dy=uv.y-y0;",
+    "  float curtain=dy>0.?exp(-dy*(2.6+fi)):exp(dy*55.);",
+    "  float streak=.35+.65*n(vec2(x*28.+n(vec2(x*2.,t*.05))*6.,t*.15+fi));",
+    "  float a=curtain*streak*(.55-fi*.12)*amp;",
+    "  vec3 c=mix(vec3(.25,1.,.78),vec3(.55,.45,1.),smoothstep(0.,.55,dy)+fi*.2+.25*sin(s*5.+fi));",
+    "  col+=c*a*.75;",
     " }",
-    " vec2 sun=c+L*(R+.005);float sd=length(uv-sun);",
-    " col+=vec3(1.,.97,.95)*exp(-sd*60.)*.9+ice*exp(-sd*9.)*.25;",
-    " gl_FragColor=vec4(pow(col,vec3(.9))+h(gl_FragCoord.xy+t)*.012,1.);",
+    " float low=off+k*.26;",
+    " float rx=uv.x*1.4;",
+    " float ridge=-.27-low+(fbm(vec2(rx*1.6,1.3))-.5)*.36+(n(vec2(rx*7.,4.))-.5)*.05-pow(abs(uv.x)*.25,2.);",
+    " float ridge2=-.42-low*1.2+(fbm(vec2(rx*1.1+8.,2.))-.5)*.22;",
+    " float s1=smoothstep(.002,-.002,uv.y-ridge),s2=smoothstep(.002,-.002,uv.y-ridge2);",
+    " col=mix(col,vec3(.008,.016,.022)+col*.06,s1);",
+    " col=mix(col,vec3(.003,.006,.01),s2);",
+    " col+=vec3(.4,.9,.8)*exp(-abs(uv.y-ridge)*160.)*.18*(1.-s2);",
+    " gl_FragColor=vec4(col+h(gl_FragCoord.xy+t)*.012,1.);",
     "}"
   ].join("\n");
 
   var cv = doc.createElement("canvas");
-  cv.id = "space";
+  cv.id = "aurora";
   cv.setAttribute("aria-hidden", "true");
   body.insertBefore(cv, body.firstChild);
   var gl = null, P = null, u = {};
