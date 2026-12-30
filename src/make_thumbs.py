@@ -2,7 +2,7 @@
 
 Original illustrations (no stock photos, no third-party assets), in the site's
 brand colours. Each one is a device or screen mockup that shows what the service
-delivers. Writes assets/img/services/<slug>.webp at 800x500.
+delivers. Writes assets/img/services/<slug>.webp at 800x450 (16:9).
 
 Run: python3 src/make_thumbs.py            (all slugs in THUMBS)
      python3 src/make_thumbs.py seo meta-ads  (only these)
@@ -659,7 +659,7 @@ def main(argv):
             continue
         cv = Canvas(slug)
         THUMBS[slug](cv)
-        im = cv.im.convert("RGB").resize((800, 500), Image.LANCZOS)
+        im = cv.im.convert("RGB").resize((800, 500), Image.LANCZOS).crop((0, 25, 800, 475))  # 16:9 card
         im.save(os.path.join(OUT, slug + ".webp"), "WEBP", quality=80, method=6)
         n += 1
     print(f"Drew {n} thumbnails into assets/img/services/")

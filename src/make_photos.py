@@ -2,7 +2,7 @@
 
 Put one licensed photo per service in src/photos/<service-slug>.jpg (or .png/.webp),
 then run: python3 src/make_photos.py
-Writes assets/img/services/<slug>.webp at 800x500 (16:10, centre crop).
+Writes assets/img/services/<slug>.webp at 800x450 (16:9, centre crop).
 Record each photo's source and licence in src/photos/CREDITS.md.
 """
 import os
@@ -12,7 +12,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src", "photos")
 OUT = os.path.join(ROOT, "assets", "img", "services")
-W, H = 800, 500
+W, H = 800, 450
 
 
 def main():

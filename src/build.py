@@ -335,7 +335,7 @@ def svc_card(ctx, slug, tag="h3"):
     prem = f'<span class="badge premium">{icon("star")}{E(ctx.ui["premium"])}</span>' if s.get("premium") else ""
     photo = f"assets/img/services/{slug}.webp"
     if os.path.exists(os.path.join(ROOT, photo)):
-        top = (f'<img class="card-img" src="{ctx.a(photo)}" alt="{E(PHOTO_ALT.get(ctx.lang, {}).get(slug) or s.get("photo_alt", s["name"]))}" width="800" height="500" '
+        top = (f'<img class="card-img" src="{ctx.a(photo)}" alt="{E(PHOTO_ALT.get(ctx.lang, {}).get(slug) or s.get("photo_alt", s["name"]))}" width="800" height="450" '
                f'loading="lazy" decoding="async">')
         cls = "card has-img rv"
     else:
