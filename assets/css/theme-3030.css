@@ -65,7 +65,7 @@ html:not([lang="ur"]) .logo,html:not([lang="ur"]) .step::before,html:not([lang="
 .mega h3{color:var(--x-ice)} .mega li a,.lang a{color:var(--x-mute)} .mega li a:hover,.lang a:hover,.lang a[aria-current="true"]{color:var(--x-ink);background:rgba(241,243,250,.07)}
 .mega .all{border-top-color:var(--x-line)}
 .lang summary,.burger{border-color:var(--x-line);background:rgba(4,4,10,.3)}
-@media (max-width:1240px){.menu{background:var(--x-glass-solid);border-top-color:var(--x-line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+@media (max-width:1240px){.menu{background:var(--x-glass-solid);border-top-color:var(--x-line);border-bottom:1px solid var(--x-line);box-shadow:0 40px 80px -20px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
 
 /* ---- Glass cards with a rotating light edge on hover ---- */
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
