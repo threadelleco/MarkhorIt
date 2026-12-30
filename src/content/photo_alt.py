@@ -1,19 +1,19 @@
 """Alt text for the service card images, per language.
 
-Six cards use original illustrations drawn by src/make_thumbs.py; the rest use
-images supplied by the site owner (src/photos/). If an image changes, update
+All cards use images supplied by the site owner (src/photos/); without one,
+src/make_thumbs.py draws an illustration. If an image changes, update
 its line here in all three languages.
 """
 
 ALT = {
     "en": {
-        "website-development": 'Illustration of a business website shown on a laptop and a phone',
-        "ecommerce-development": 'Illustration of an online store with product cards and a shopping cart',
-        "custom-software-development": 'Illustration of a custom business software dashboard with charts and records',
-        "web-app-development": 'Illustration of a web application dashboard with charts and a user list',
-        "mobile-app-development": 'Illustration of three mobile app screens on phones',
-        "business-tools": 'Illustration of an internal business tool with a data entry form and a records table',
-        "gohighlevel-crm-automation": 'Automated sales funnel shown on a desktop screen and phones',
+        "website-development": 'Business website shown on a desktop, tablet and phone',
+        "ecommerce-development": 'E-commerce store product page on a desktop monitor and phone',
+        "custom-software-development": 'Custom business software dashboard on a desktop monitor in an office',
+        "web-app-development": 'Web application dashboard on a desktop monitor and laptop',
+        "mobile-app-development": 'Three mobile app screens on smartphones',
+        "business-tools": 'Custom operations platform with records and charts on a desktop monitor',
+        "gohighlevel-crm-automation": 'CRM pipeline and automated follow-up workflow on a laptop screen',
         "crm-setup-management": 'CRM dashboard with sales pipeline and contacts on a desktop monitor',
         "ai-automation": 'AI automation workflow diagram on a widescreen office monitor',
         "ai-agents": 'AI customer agent dashboard on a desktop monitor with a chat on a phone',
@@ -31,13 +31,13 @@ ALT = {
         "aeo-geo": 'AI search visibility dashboard on a widescreen monitor',
     },
     "de": {
-        "website-development": 'Illustration einer Unternehmenswebsite auf Laptop und Smartphone',
-        "ecommerce-development": 'Illustration eines Onlineshops mit Produktkarten und Warenkorb',
-        "custom-software-development": 'Illustration eines individuellen Software-Dashboards mit Diagrammen und Datensätzen',
-        "web-app-development": 'Illustration eines Webanwendungs-Dashboards mit Diagrammen und Benutzerliste',
-        "mobile-app-development": 'Illustration von drei App-Bildschirmen auf Smartphones',
-        "business-tools": 'Illustration eines internen Business-Tools mit Eingabeformular und Datentabelle',
-        "gohighlevel-crm-automation": 'Automatisierter Sales Funnel auf Desktop-Bildschirm und Smartphones',
+        "website-development": 'Unternehmenswebsite auf Desktop, Tablet und Smartphone',
+        "ecommerce-development": 'Produktseite eines Onlineshops auf Monitor und Smartphone',
+        "custom-software-development": 'Dashboard einer individuellen Unternehmenssoftware auf einem Monitor im Büro',
+        "web-app-development": 'Webanwendungs-Dashboard auf Monitor und Laptop',
+        "mobile-app-development": 'Drei App-Bildschirme auf Smartphones',
+        "business-tools": 'Individuelle Betriebsplattform mit Datensätzen und Diagrammen auf einem Monitor',
+        "gohighlevel-crm-automation": 'CRM-Pipeline und automatisierter Follow-up-Workflow auf einem Laptop',
         "crm-setup-management": 'CRM-Dashboard mit Vertriebspipeline und Kontakten auf einem Monitor',
         "ai-automation": 'KI-Automatisierungs-Workflow auf einem breiten Büromonitor',
         "ai-agents": 'Dashboard eines KI-Kundenagenten auf dem Monitor mit Chat auf dem Smartphone',
@@ -55,13 +55,13 @@ ALT = {
         "aeo-geo": 'Dashboard zur Sichtbarkeit in KI-Suchen auf einem breiten Monitor',
     },
     "ur": {
-        "website-development": 'لیپ ٹاپ اور فون پر کاروباری ویب سائٹ کی تصویری مثال',
-        "ecommerce-development": 'پروڈکٹ کارڈز اور شاپنگ کارٹ والے آن لائن اسٹور کی تصویری مثال',
-        "custom-software-development": 'چارٹس اور ریکارڈز والے کسٹم بزنس سافٹ ویئر ڈیش بورڈ کی تصویری مثال',
-        "web-app-development": 'چارٹس اور صارفین کی فہرست والے ویب ایپلیکیشن ڈیش بورڈ کی تصویری مثال',
-        "mobile-app-development": 'فونز پر تین موبائل ایپ اسکرینز کی تصویری مثال',
-        "business-tools": 'ڈیٹا فارم اور ریکارڈ ٹیبل والے اندرونی بزنس ٹول کی تصویری مثال',
-        "gohighlevel-crm-automation": 'ڈیسک ٹاپ اسکرین اور فونز پر خودکار سیلز فنل',
+        "website-development": 'ڈیسک ٹاپ، ٹیبلٹ اور فون پر کاروباری ویب سائٹ',
+        "ecommerce-development": 'مانیٹر اور فون پر آن لائن اسٹور کا پروڈکٹ پیج',
+        "custom-software-development": 'دفتر میں مانیٹر پر کسٹم بزنس سافٹ ویئر ڈیش بورڈ',
+        "web-app-development": 'مانیٹر اور لیپ ٹاپ پر ویب ایپلیکیشن ڈیش بورڈ',
+        "mobile-app-development": 'اسمارٹ فونز پر تین موبائل ایپ اسکرینز',
+        "business-tools": 'مانیٹر پر ریکارڈز اور چارٹس والا کسٹم آپریشنز پلیٹ فارم',
+        "gohighlevel-crm-automation": 'لیپ ٹاپ اسکرین پر CRM پائپ لائن اور خودکار فالو اپ ورک فلو',
         "crm-setup-management": 'ڈیسک ٹاپ مانیٹر پر سیلز پائپ لائن اور کانٹیکٹس والا CRM ڈیش بورڈ',
         "ai-automation": 'دفتر کے وائیڈ اسکرین مانیٹر پر AI آٹومیشن ورک فلو',
         "ai-agents": 'مانیٹر پر AI کسٹمر ایجنٹ ڈیش بورڈ اور فون پر چیٹ',
