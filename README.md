@@ -12,7 +12,7 @@ Every HTML page is generated from Python files in `src/`. Edit those, not the HT
 python3 src/build.py          # writes all pages, sitemap.xml, robots.txt, redirects
 python3 src/build.py --check  # lists details that still need confirming
 python3 src/qa.py             # checks headings, titles, links, JSON-LD, fake data
-python3 src/make_images.py    # regenerates favicon, logo PNGs and share images
+python3 src/make_images.py    # builds favicon, app icons, logo files and share image from src/brand/
 ```
 
 Only the Python standard library is needed for `build.py` and `qa.py`. `make_images.py` needs Pillow.

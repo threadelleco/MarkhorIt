@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 
 import config as CFG  # noqa: E402
 from i18n import UI  # noqa: E402
-from icons import icon, logo_mark, INDUSTRY_ICONS  # noqa: E402
+from icons import icon, INDUSTRY_ICONS  # noqa: E402
 from content.photo_alt import ALT as PHOTO_ALT  # noqa: E402
 
 E = html.escape
@@ -108,6 +108,17 @@ def txt(ctx, v):
     return E(v)
 
 
+def logo_img(ctx):
+    """Owner-supplied logo (src/brand/logo-on-dark.png); header and footer are dark."""
+    return (f'<img class="logo-img" src="{ctx.a("assets/img/logo-on-dark.webp")}" alt="{CFG.BRAND}" '
+            f'width="213" height="40" decoding="async">')
+
+
+def symbol_img(ctx, size=52):
+    return (f'<img src="{ctx.a("assets/img/symbol.webp")}" alt="" width="{size}" height="{size}" '
+            f'loading="lazy" decoding="async">')
+
+
 def ar():
     return icon("arrow", "ar")
 
@@ -133,7 +144,7 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
         canon = f'<link rel="canonical" href="{ctx.abs(page)}">'
     else:
         canon = ""
-    og_img = f"{CFG.BASE_URL}/assets/img/og-{ctx.lang}.png"
+    og_img = f"{CFG.BASE_URL}/assets/img/og.jpg"
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{UI[l]["locale"]}">' for l in LANGS if l != ctx.lang)
     font = "noto-nastaliq-urdu-arabic-400-normal" if ctx.lang == "ur" else "inter-latin-400-normal"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
@@ -153,7 +164,8 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
 <meta property="og:locale" content="{ui["locale"]}">{og_alt}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{og_img}">
 <meta name="theme-color" content="#080E1C">
-<link rel="icon" href="{ctx.a("favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{ctx.a("favicon.ico")}" sizes="48x48"><link rel="icon" href="{ctx.a("favicon-32.png")}" type="image/png" sizes="32x32">
+<link rel="manifest" href="{ctx.a("site.webmanifest")}">
 <link rel="apple-touch-icon" href="{ctx.a("apple-touch-icon.png")}">
 <link rel="preload" href="{ctx.a(f"assets/fonts/{font}.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{ctx.a("assets/css/main.css")}?v={asset_hash("assets/css/main.css")}">
@@ -200,7 +212,7 @@ def header(ctx, page, active):
     return f'''<a class="skip" href="#main">{E(ui["skip"])}</a>
 <div class="lang-hint" id="lang-hint" hidden></div>
 <header class="site-header"><div class="wrap nav">
-<a class="logo" href="{ctx.u("")}" aria-label="{CFG.BRAND}, {E(nav["home"])}">{logo_mark("lmh")}<span>Markhor <b>IT</b> <span class="sol">Solution</span></span></a>
+<a class="logo" href="{ctx.u("")}" aria-label="{CFG.BRAND}, {E(nav["home"])}">{logo_img(ctx)}</a>
 <nav aria-label="{ {"de": "Hauptmenü", "ur": "مرکزی مینو"}.get(ctx.lang, "Main") }"><ul class="menu" id="menu-{ctx.lang}">{menu}</ul></nav>
 <div class="nav-tools">{lang_switch(ctx, page)}<a class="btn btn-primary on-dark btn-sm" href="{book_href(ctx)}"{book_attrs()}>{E(ui["cta_book"])}</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu-{ctx.lang}" aria-label="{E(ui["menu_open"])}" data-open="{E(ui["menu_open"])}" data-close="{E(ui["menu_close"])}">{icon("menu")}</button></div>
@@ -239,7 +251,7 @@ def footer(ctx, page):
     loc = f'<p dir="ltr" class="ltr">{txt(ctx, CFG.LOCATION)}</p>' if CFG.LOCATION else ""
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="fgrid">
-<div class="fabout"><a class="logo" href="{ctx.u("")}">{logo_mark("lmf")}<span>Markhor <b>IT</b> <span class="sol">Solution</span></span></a><p>{E(C.SITE["footer_about"])}</p>{loc}</div>
+<div class="fabout"><a class="logo" href="{ctx.u("")}" aria-label="{CFG.BRAND}">{logo_img(ctx)}</a><p>{E(C.SITE["footer_about"])}</p>{loc}</div>
 <div><h2>{E(f["services"])}</h2><ul>{svc}</ul></div>
 <div><h2>{E(f["company"])}</h2><ul>{company}</ul></div>
 <div><h2>{E(f["legal"])}</h2><ul>{legal}</ul></div>
@@ -400,7 +412,7 @@ def render_home(ctx):
 <ul class="ticks">{hero_pts}</ul></div>
 <div class="system" role="img" aria-label="{E(h["diagram_label"])}">
 <svg class="wires" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none"><g class="ring">{ring}</g><g class="spokes">{wires}</g></svg>
-{nodes}<div class="node core" style="left:50%;top:50%"><i>{logo_mark("lmc")}</i>{E(h["core"])}</div></div>
+{nodes}<div class="node core" style="left:50%;top:50%"><i>{symbol_img(ctx)}</i>{E(h["core"])}</div></div>
 </div></section>'''
 
     it = H["intro"]
@@ -570,7 +582,7 @@ def render_about(ctx):
     C, ui, A = ctx.C, ctx.ui, ctx.C.ABOUT
     cr, ld = crumbs(ctx, [(ui["nav"]["about"], "about/")])
     body = page_hero(ctx, cr, A["kicker"], A["h1"], A["sub"])
-    body += (f'<section class="section light"><div class="wrap grid g2"><div class="rv"><span class="mark-xl">{logo_mark("lma")}</span></div>'
+    body += (f'<section class="section light"><div class="wrap grid g2"><div class="rv"><span class="mark-xl">{symbol_img(ctx, 260)}</span></div>'
              f'<div class="rv"><h2>{E(A["name_h2"])}</h2><p class="sub" style="margin-top:16px">{E(A["name_p"])}</p></div></div></section>')
     body += (f'<section class="section dark"><div class="wrap">{shead(ui["nav"]["about"], A["mission_h2"])}<div class="grid g4">' +
              "".join(f'<div class="card rv"><span class="num">0{i}</span><h3>{E(b["t"])}</h3><p>{E(b["d"])}</p></div>' for i, b in enumerate(A["beliefs"], 1)) +
