@@ -228,3 +228,5 @@ html[lang="de"] .svc-hero.has-img h1{font-stretch:100%;font-size:clamp(1.85rem,.
   /* the home hero keeps its approved 100% look (sizes as in preview 77db66c); only the rest of the site is shown at 110% */
   body>main>.hero{zoom:calc(1 / 1.1)}
 }
+/* keep the two hero columns at their set widths even with long German words, so the orbit never shrinks */
+@media (min-width:961px){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.hero-grid>.mit-orbit{min-inline-size:min(400px,100%)}}
