@@ -95,6 +95,7 @@ a.card:hover{box-shadow:var(--shadow-2);border-color:var(--x-line)}
 /* hero diagram: larger circle and nodes */
 .hero-grid{grid-template-columns:1fr 1fr}
 .system{max-inline-size:680px}
+@media (min-width:961px){.hero-grid>.system{max-inline-size:none;inline-size:min(640px,calc(100% + 110px));margin-inline:-40px -70px;justify-self:center}}
 .node{padding:13px 18px;gap:10px;border-radius:16px;font-size:var(--fs-sm)}
 .node i{inline-size:34px;block-size:34px;border-radius:10px}
 .node i svg{inline-size:19px;block-size:19px}
