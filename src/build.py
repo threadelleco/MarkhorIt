@@ -171,6 +171,7 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
 <link rel="preload" href="{ctx.a(f"assets/fonts/{font}.woff2")}" as="font" type="font/woff2" crossorigin>{head_font}
 <link rel="stylesheet" href="{ctx.a("assets/css/main.css")}?v={asset_hash("assets/css/main.css")}">
 <link rel="stylesheet" href="{ctx.a("assets/css/theme-3030.css")}?v={asset_hash("assets/css/theme-3030.css")}">
+<link rel="stylesheet" href="{ctx.a("assets/css/hero-orbit.css")}?v={asset_hash("assets/css/hero-orbit.css")}">
 <script>document.documentElement.classList.add("js");setTimeout(function(){{if(!window.MK_READY)document.documentElement.classList.add("rv-off")}},2500)</script>
 <script src="{ctx.a("assets/js/main.js")}?v={asset_hash("assets/js/main.js")}" defer></script>
 <script src="{ctx.a("assets/js/space.js")}?v={asset_hash("assets/js/space.js")}" defer></script>
@@ -398,9 +399,9 @@ def render_home(ctx):
     for i, label in enumerate(h["nodes"]):
         ang = -math.pi / 2 + i * 2 * math.pi / n
         x, y = 50 + 38 * math.cos(ang), 50 + 38 * math.sin(ang)
-        nodes += f'<div class="node" style="left:{x:.1f}%;top:{y:.1f}%"><i>{icon(node_icons[i % 6])}</i>{E(label)}</div>'
-        wires += f'<line x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}"/>'
-    ring = '<circle cx="50" cy="50" r="38"/>'
+        nodes += f'<div class="nd" style="left:{x:.1f}%;top:{y:.1f}%"><span><i></i>{E(label)}</span></div>'
+        wires += f'<line class="sp" x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}"/>'
+    ring = '<circle class="ring2" cx="50" cy="50" r="46"/><circle class="ring" cx="50" cy="50" r="38"/>'
     hero_pts = "".join(f'<li>{icon("check")}{E(p)}</li>' for p in h["points"])
     title = h["h1"]
     parts = title.split(". ")
@@ -413,9 +414,9 @@ def render_home(ctx):
 <div class="cta-row"><a class="btn btn-primary on-dark" href="{book_href(ctx)}"{book_attrs()}>{E(h["cta1"])} {ar()}</a>
 <a class="btn btn-ghost" href="#solutions">{E(h["cta2"])}</a></div>
 <ul class="ticks">{hero_pts}</ul></div>
-<div class="system" role="img" aria-label="{E(h["diagram_label"])}">
-<svg class="wires" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none"><g class="ring">{ring}</g><g class="spokes">{wires}</g></svg>
-{nodes}<div class="node core" style="left:50%;top:50%"><i>{symbol_img(ctx)}</i>{E(h["core"])}</div></div>
+<div class="system mit-orbit" role="img" aria-label="{E(h["diagram_label"])}">
+<svg class="w" viewBox="0 0 100 100" aria-hidden="true">{ring}<g class="spokes">{wires}</g></svg>
+<div class="orbit">{nodes}</div><div class="core">{symbol_img(ctx, 58)}{E(h["core"])}</div></div>
 </div></section>'''
 
     it = H["intro"]

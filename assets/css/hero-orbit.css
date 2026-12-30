@@ -1,0 +1,21 @@
+/* Hero orbit: rotating ring of service nodes around the logo (design from the owner's hero-orbit file, recoloured to the logo blue) */
+.mit-orbit{position:relative;aspect-ratio:1;inline-size:100%}
+.mit-orbit svg.w{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible}
+.mit-orbit .ring{fill:none;stroke:rgba(77,148,255,.4);stroke-width:.3;stroke-dasharray:1 1.6}
+.mit-orbit .ring2{fill:none;stroke:rgba(16,104,248,.3);stroke-width:.25}
+.mit-orbit .sp{stroke:rgba(77,148,255,.5);stroke-width:.3;stroke-dasharray:1.5 2;animation:mitDash 2.2s linear infinite}
+.mit-orbit .spokes{transform-box:view-box;transform-origin:50% 50%;animation:mitSpin 60s linear infinite}
+.mit-orbit .orbit{position:absolute;inset:0;animation:mitSpin 60s linear infinite}
+.mit-orbit .nd{position:absolute;transform:translate(-50%,-50%)}
+.mit-orbit .nd span{display:flex;align-items:center;gap:9px;padding:12px 17px;border-radius:15px;background:rgba(6,10,24,.82);border:1px solid rgba(143,186,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f3f6ff;font:600 var(--fs-sm,15px)/1 var(--font-body);white-space:nowrap;box-shadow:0 14px 30px -14px rgba(0,0,0,.7);animation:mitSpin 60s linear infinite reverse}
+.mit-orbit .nd i{flex:none;inline-size:8px;block-size:8px;border-radius:50%;background:#4d94ff;box-shadow:0 0 12px #4d94ff}
+.mit-orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 24px;border-radius:24px;background:linear-gradient(140deg,rgba(77,148,255,.2),rgba(16,104,248,.34));border:1px solid rgba(77,148,255,.55);color:#f3f6ff;font:600 var(--fs-sm,15px)/1.2 var(--font-body);text-align:center;white-space:nowrap}
+.mit-orbit .core img{inline-size:58px;block-size:58px;border-radius:16px}
+.mit-orbit .core::after{content:"";position:absolute;inset:-14px;border-radius:32px;border:1px solid rgba(77,148,255,.4);animation:mitPulse 3s ease-out infinite;pointer-events:none}
+[lang="ur"] .mit-orbit .nd span,[lang="ur"] .mit-orbit .core{font-family:"Noto Nastaliq Urdu",var(--font-body);line-height:1.7}
+@keyframes mitDash{to{stroke-dashoffset:-7}}
+@keyframes mitPulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.3);opacity:0}}
+@keyframes mitSpin{to{transform:rotate(360deg)}}
+@media (max-width:640px){.mit-orbit .nd span{font-size:12px;padding:9px 12px;gap:7px}.mit-orbit .core{padding:16px 18px;font-size:13px}.mit-orbit .core img{inline-size:46px;block-size:46px}}
+@media (max-width:480px){.mit-orbit .nd span{font-size:11px;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){.mit-orbit *,.mit-orbit *::before,.mit-orbit *::after{animation:none!important}}
