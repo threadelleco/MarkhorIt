@@ -98,10 +98,10 @@ a.card:hover{box-shadow:var(--shadow-2);border-color:var(--x-line)}
 .node{padding:13px 18px;gap:10px;border-radius:16px;font-size:var(--fs-sm)}
 .node i{inline-size:34px;block-size:34px;border-radius:10px}
 .node i svg{inline-size:19px;block-size:19px}
-.node.core{padding:26px 28px;border-radius:26px;gap:12px;font-size:var(--fs-md,1.05rem)}
-.node.core i,.node.core i svg,.node.core i img{inline-size:68px;block-size:68px}
+.node.core{padding:16px 18px;border-radius:22px;gap:10px;font-size:var(--fs-sm)}
+.node.core i,.node.core i svg,.node.core i img{inline-size:58px;block-size:58px}
 @media (max-width:960px){.hero-grid{grid-template-columns:1fr}.system{max-inline-size:560px}}
-@media (max-width:640px){.node{padding:10px 13px;gap:8px;font-size:var(--fs-xs)}.node i{inline-size:28px;block-size:28px}.node.core{padding:18px 20px}.node.core i,.node.core i svg,.node.core i img{inline-size:54px;block-size:54px}}
+@media (max-width:640px){.node{padding:10px 13px;gap:8px;font-size:var(--fs-xs)}.node i{inline-size:28px;block-size:28px}.node.core{padding:12px 14px}.node.core i,.node.core i svg,.node.core i img{inline-size:44px;block-size:44px}}
 @media (max-width:480px){.node{font-size:11px;padding:8px 10px}.node i{inline-size:22px;block-size:22px}.node i svg{inline-size:14px;block-size:14px}}
 
 /* ---- Build / Automate / Grow pillars: a light pulse flows across ---- */
