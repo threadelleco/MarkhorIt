@@ -39,7 +39,7 @@ body{background:transparent;color:var(--x-ink)}
 html:not([lang="ur"]) :is(h1,h2,h3,h4){font-family:var(--font-head);font-stretch:125%;letter-spacing:-.035em;line-height:1.02}
 html:not([lang="ur"]) :is(h1,h2){font-weight:800}
 html:not([lang="ur"]) :is(h3,h4){font-weight:700;letter-spacing:-.01em;line-height:1.2}
-html:not([lang="ur"]) .hero h1{font-size:clamp(2.4rem,1.2rem + 4.6vw,5rem);line-height:.98;letter-spacing:-.045em}
+html:not([lang="ur"]) .hero h1{font-size:clamp(2.2rem,1rem + 3.4vw,4.1rem);line-height:.98;letter-spacing:-.045em}
 html:not([lang="ur"]) .page-hero h1{font-size:clamp(2.1rem,1.3rem + 3vw,4rem)}
 html[lang="de"] :is(h1,h2,h3){hyphens:auto;overflow-wrap:break-word}
 html:not([lang="ur"]) .logo,html:not([lang="ur"]) .step::before,html:not([lang="ur"]) .num{font-stretch:125%}
@@ -108,9 +108,9 @@ a.card:hover{box-shadow:var(--shadow-2);border-color:var(--x-line)}
 .x-words .w.lit{color:var(--x-ink)}
 
 /* ---- Process: steps light up in order while a line fills ---- */
-.steps.x-proc{position:relative}
+.steps.x-proc{position:relative;padding-top:26px}
 .steps.x-proc .step::after{display:none}
-.x-track{position:absolute;top:6px;inset-inline:0;block-size:2px;border-radius:2px;background:var(--x-line);pointer-events:none}
+.x-track{position:absolute;top:0;inset-inline:0;block-size:2px;border-radius:2px;background:var(--x-line);pointer-events:none}
 .x-fill{block-size:100%;inline-size:0;border-radius:2px;background:linear-gradient(90deg,var(--x-vio),var(--x-ice));box-shadow:0 0 14px var(--x-ice)}
 [dir="rtl"] .x-fill{background:linear-gradient(270deg,var(--x-vio),var(--x-ice));margin-inline-start:0}
 .step::before{color:var(--x-ice)}
@@ -120,11 +120,11 @@ a.card:hover{box-shadow:var(--shadow-2);border-color:var(--x-line)}
 .steps.x-proc .step.on::before{color:var(--x-ice)}
 .steps.x-proc .step.on h3{color:var(--x-ink)}
 @media (max-width:640px){
-  .steps.x-proc{padding-inline-start:28px}
+  .steps.x-proc{padding-top:0;padding-inline-start:28px}
   .x-track{top:0;bottom:0;inset-inline:4px auto;inline-size:2px;block-size:auto}
   .x-fill{inline-size:100%;block-size:0}
 }
-@media (max-width:960px) and (min-width:641px){.x-track{display:none}}
+@media (max-width:960px) and (min-width:641px){.x-track{display:none}.steps.x-proc{padding-top:0}}
 .retainer .step::before{color:var(--x-ice)} .retainer .step p{color:var(--x-mute)}
 .mini-steps li::before{background:#06061a;color:var(--x-ice);border:1px solid var(--x-line)}
 .next li::before{background:rgba(241,243,250,.08);color:var(--x-ink)}
