@@ -46,7 +46,6 @@ html:not([lang="ur"]) .logo,html:not([lang="ur"]) .step::before,html:not([lang="
 .hero h1 .grad,.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub,.hero .sub,.page-hero .sub{color:var(--x-mute)}
 .kicker{color:var(--x-ice)}
-.kicker::before{background:var(--grad)}
 .crumbs a{color:var(--x-mute)} .crumbs a:hover{color:var(--x-ink)}
 
 /* ---- Buttons ---- */
@@ -93,6 +92,17 @@ a.card:hover{box-shadow:var(--shadow-2);border-color:var(--x-line)}
 .node i{background:rgba(159,217,255,.1);color:var(--x-ice)}
 .node.core{background:linear-gradient(140deg,rgba(159,217,255,.16),rgba(138,118,255,.3));border-color:rgba(166,140,255,.5)}
 .system .wires circle,.system .wires line{stroke:rgba(159,217,255,.35)}
+/* hero diagram: larger circle and nodes */
+.hero-grid{grid-template-columns:1fr 1fr}
+.system{max-inline-size:680px}
+.node{padding:13px 18px;gap:10px;border-radius:16px;font-size:var(--fs-sm)}
+.node i{inline-size:34px;block-size:34px;border-radius:10px}
+.node i svg{inline-size:19px;block-size:19px}
+.node.core{padding:26px 28px;border-radius:26px;gap:12px;font-size:var(--fs-md,1.05rem)}
+.node.core i,.node.core i svg,.node.core i img{inline-size:68px;block-size:68px}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}.system{max-inline-size:560px}}
+@media (max-width:640px){.node{padding:10px 13px;gap:8px;font-size:var(--fs-xs)}.node i{inline-size:28px;block-size:28px}.node.core{padding:18px 20px}.node.core i,.node.core i svg,.node.core i img{inline-size:54px;block-size:54px}}
+@media (max-width:480px){.node{font-size:11px;padding:8px 10px}.node i{inline-size:22px;block-size:22px}.node i svg{inline-size:14px;block-size:14px}}
 
 /* ---- Build / Automate / Grow pillars: a light pulse flows across ---- */
 .x-pillars{position:relative}
