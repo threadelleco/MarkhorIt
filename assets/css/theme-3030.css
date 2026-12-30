@@ -246,3 +246,15 @@ html[lang="de"] .hero h1{font-size:clamp(2rem,.8rem + 2.5vw,3.25rem)}
   .hero-grid>.system{inline-size:min(520px,100%);margin-inline:auto;margin-block-start:var(--s-5)}
   .hero h1{max-inline-size:820px}
 }
+/* hero must fit the first screen on laptops, so the checklist under the buttons is always seen */
+@media (min-width:961px){
+  .hero{padding-block:clamp(20px,3.2vh,48px) clamp(32px,4.5vh,64px)}
+  html:not([lang="ur"]) .hero h1{font-size:clamp(2rem,min(3.3vw,6.6vh),3.6rem)}
+  html[lang="de"] .hero h1{font-size:clamp(1.9rem,min(3vw,6vh),3.25rem)}
+  [lang="ur"] .hero h1{font-size:clamp(1.8rem,min(2.6vw,5.4vh),3.1rem)}
+  .hero .kicker{margin-bottom:var(--s-3)}
+  .hero .sub{margin-top:var(--s-3);font-size:clamp(.95rem,.6rem + .6vw,1.1rem)}
+  .hero .cta-row{margin-top:var(--s-4)}
+  .hero .ticks{margin-top:var(--s-4);gap:8px 20px}
+  .hero-grid>.system{inline-size:min(540px,100%,72vh)}
+}
