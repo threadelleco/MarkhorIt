@@ -240,3 +240,7 @@ html:not([lang="ur"]) .hero h1{font-size:clamp(2.1rem,.9rem + 2.9vw,3.6rem);line
 @media (min-width:1100px){
   body>.site-header,body>main,body>.site-footer,body>.lang-hint,body>.mcta{zoom:1.1}
 }
+@media (min-width:1100px){
+  /* the home hero keeps its approved 100% look (as at 7121aa4); only the rest of the site is shown at 110% */
+  body>main>.hero{zoom:calc(1 / 1.1)}
+}
