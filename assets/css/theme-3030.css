@@ -240,15 +240,3 @@ html:not([lang="ur"]) .hero h1{font-size:clamp(2.1rem,.9rem + 2.9vw,3.6rem);line
 @media (min-width:1100px){
   body>.site-header,body>main,body>.site-footer,body>.lang-hint,body>.mcta{zoom:1.1}
 }
-@media (min-width:1100px){
-  /* at 110% scale, size the hero by screen height too so the checklist stays in the first screen on laptops (vh is scaled by zoom, so values are /1.1) */
-  .hero{padding-block:clamp(14px,2.6vh,56px) clamp(28px,4vh,72px)}
-  html:not([lang="ur"]) .hero h1{font-size:clamp(1.9rem,min(3vw,5.4vh),3.6rem)}
-  html[lang="de"] .hero h1{font-size:clamp(1.8rem,min(2.7vw,5vh),3.25rem)}
-  [lang="ur"] .hero h1{font-size:clamp(1.7rem,min(2.4vw,4.6vh),3.1rem)}
-  .hero .kicker{margin-bottom:var(--s-3)}
-  .hero .sub{margin-top:var(--s-3);font-size:clamp(.95rem,.55rem + .55vw,1.1rem)}
-  .hero .cta-row{margin-top:var(--s-4)}
-  .hero .ticks{margin-top:var(--s-4);gap:6px 20px}
-  .hero-grid>.system{inline-size:min(560px,100%,64vh)}
-}
