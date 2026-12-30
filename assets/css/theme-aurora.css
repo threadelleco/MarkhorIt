@@ -206,3 +206,4 @@ a.card:hover{box-shadow:var(--shadow-2);border-color:var(--x-line)}
   .card,.faq details{background:#fff;border-color:#ccc}
   .x-words .w{color:#000}
 }
+.ticks svg,.checks svg,.dark .checks svg{color:var(--x-ice)}
