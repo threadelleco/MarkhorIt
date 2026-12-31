@@ -251,7 +251,6 @@ def footer(ctx, page):
     legal = "".join(f'<li><a href="{ctx.u(k + "/")}">{E(f[lk])}</a></li>' for k, lk in
                     [("privacy", "privacy"), ("terms", "terms"), ("cookies", "cookies"), ("legal-notice", "impressum")])
     social = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener me">{E(n)}</a></li>' for n, u in CFG.SOCIAL.items())
-    langs = " · ".join(f'<a href="{ctx.u(page if page is not None else "", l)}" hreflang="{l}" lang="{l}" data-lang="{l}">{E(UI[l]["lang_name"])}</a>' for l in LANGS)
     loc = f'<p dir="ltr" class="ltr">{txt(ctx, CFG.LOCATION)}</p>' if CFG.LOCATION else ""
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="fgrid">
@@ -261,7 +260,7 @@ def footer(ctx, page):
 <div><h2>{E(f["legal"])}</h2><ul>{legal}</ul></div>
 <div><h2>{E(f["contact"])}</h2><ul class="fcontact">{contact_footer(ctx)}{social}</ul></div>
 </div>
-<div class="fbottom"><span>© {YEAR} {CFG.BRAND}. {E(f["rights"])}</span><span>{langs}</span></div>
+<div class="fbottom"><span>© {YEAR} {CFG.BRAND}. {E(f["rights"])}</span></div>
 </div></footer>
 <div class="mcta" id="mcta"><a class="btn btn-primary on-dark" href="{book_href(ctx)}"{book_attrs()}>{E(ui["cta_book"])}</a></div>'''
 
