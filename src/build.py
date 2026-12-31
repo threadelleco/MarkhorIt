@@ -426,8 +426,10 @@ def render_home(ctx):
 </div></div></section>'''
 
     ch = H["challenges"]
+    # one icon per challenge, in content order: website, leads, manual work, ad spend, search visibility, disconnected tools
+    CHALLENGE_ICONS = ["app", "funnel", "clock", "mega", "search", "link"]
     chal = (f'<section class="section white"><div class="wrap">{shead(ch["kicker"], ch["h2"])}<div class="grid g3">' +
-            "".join(f'<div class="card rv"><span class="ic">{icon("x")}</span><h3>{E(x["t"])}</h3><p>{E(x["d"])}</p></div>' for x in ch["items"]) +
+            "".join(f'<div class="card rv"><span class="ic">{icon(CHALLENGE_ICONS[i % len(CHALLENGE_ICONS)])}</span><h3>{E(x["t"])}</h3><p>{E(x["d"])}</p></div>' for i, x in enumerate(ch["items"])) +
             "</div></div></section>")
 
     so = H["solutions"]
