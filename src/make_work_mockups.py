@@ -3,7 +3,8 @@
 
 Original illustrations in the site's dark blue theme. All names, people and
 figures in them are invented; the projects are concepts, not client work.
-Writes assets/img/work/<key>.webp at 960x540 (16:9).
+Writes assets/img/work/<key>.webp at 960x540 (16:9), including a before/after
+pair for a tradie website (concept work, Australia page and Our Work).
 
 Needs Pillow and the Inter font (system font).
 Run: python3 src/make_work_mockups.py
@@ -305,11 +306,96 @@ def property_leads():
     cv.save("property-leads")
 
 
+# ----------------------------------------------------------------- tradie before / after (concept work)
+def tradie_before():
+    cv = Cv()
+    c = cv.window([110, 40, 850, 500], "ridgewayplumbing.example")
+    x0, y0, x1, y1 = c
+    old = (236, 233, 226)
+    cv.rr([x0 - 2, y0 - 6, x1 + 2, y1 + 2], 4, fill=old)
+    cv.rr([x0, y0 - 4, x1, y0 + 44], 2, fill=(40, 70, 140))
+    cv.t((x0 + 10, y0 + 8), "RIDGEWAY & SONS PLUMBING", 15, "Bold", fill=(255, 230, 90))
+    cv.t((x0 + 10, y0 + 28), "Welcome to our website!!! Est. 1994", 8.5, fill=(220, 225, 240))
+    nav = ["HOME", "ABOUT US", "SERVICES", "GALLERY", "LINKS", "GUESTBOOK", "CONTACT"]
+    nx = x0
+    for n in nav:
+        w = cv.d.textlength(n, font=font(7.5)) / S + 14
+        cv.rr([nx, y0 + 48, nx + w, y0 + 64], 1, fill=(200, 196, 186), outline=(150, 146, 136))
+        cv.t((nx + 7, y0 + 52), n, 7.5, fill=(50, 50, 60))
+        nx += w + 3
+    cv.rr([x0, y0 + 72, x1, y0 + 88], 1, fill=(255, 250, 200))
+    cv.t((x0 + 8, y0 + 75), "*** NEW *** We now service the northern suburbs!!! *** Call for a quote ***", 7.5, fill=(200, 30, 30))
+    cv.rr([x0, y0 + 98, x0 + 200, y0 + 236], 2, fill=(170, 175, 180))
+    cv.t((x0 + 100, y0 + 167), "photo.jpg", 9, fill=(110, 115, 120), anchor="mm")
+    lines = ["Ridgeway & Sons Plumbing has been serving the local area for many",
+             "years. We offer a wide range of plumbing services including hot water,",
+             "blocked drains, gas fitting, bathroom renovations, leaking taps,",
+             "toilets, roof plumbing and much much more. Please do not hesitate",
+             "to contact us at any time for all of your plumbing needs. We look",
+             "forward to hearing from you. Thank you for visiting our website."]
+    for i, ln in enumerate(lines):
+        cv.t((x0 + 214, y0 + 100 + i * 16), ln, 8, fill=(70, 70, 80))
+    cv.t((x0 + 214, y0 + 206), "Phone: see Contact page", 8, fill=(70, 70, 80))
+    cv.rr([x0, y0 + 250, x1, y1 - 30], 2, outline=(180, 176, 166))
+    cv.t((x0 + 10, y0 + 258), "Our Services:", 9, "Bold", fill=(40, 70, 140))
+    for i, sv in enumerate(["- Hot water", "- Drains", "- Gas", "- Bathrooms", "- Roofing", "- Other"]):
+        cv.t((x0 + 16 + (i % 3) * 180, y0 + 280 + (i // 3) * 18), sv, 8, fill=(70, 70, 80))
+    cv.t((x0 + 10, y1 - 22), "Visitors: 004127   |   Best viewed in 800x600   |   Last updated 2014", 7.5, fill=(120, 120, 130))
+    cv.save("tradie-before")
+
+
+def tradie_after():
+    cv = Cv()
+    c = cv.window([60, 40, 700, 500], "ridgewayplumbing.example")
+    x0, y0, x1, y1 = c
+    cv.rr([x0, y0 - 2, x0 + 22, y0 + 20], 6, fill=BLUE)
+    cv.t((x0 + 11, y0 + 9), "R", 12, "Bold", fill=WHITE, anchor="mm")
+    cv.t((x0 + 30, y0 + 9), "Ridgeway Plumbing", 12, "Bold", fill=WHITE, anchor="lm")
+    nx = x0 + 200
+    for item in ["Services", "Areas", "About", "Contact"]:
+        cv.t((nx, y0 + 9), item, 9.5, fill=MUTED, anchor="lm")
+        nx += cv.d.textlength(item, font=font(9.5)) / S + 20
+    cv.button([x1 - 120, y0 - 2, x1, y0 + 22], "Call 24/7", 9.5)
+    hy = y0 + 44
+    cv.chip(x0, hy, "Licensed  ·  Upfront pricing", ICE, 8)
+    cv.t((x0, hy + 32), "Blocked drain?", 26, "Bold", fill=WHITE)
+    cv.t((x0, hy + 64), "We're on our way.", 26, "Bold", fill=ICE)
+    cv.t((x0, hy + 104), "Same-day call-outs across the northern suburbs.", 10, fill=MUTED)
+    cv.t((x0, hy + 119), "Clear quote before we start the job.", 10, fill=MUTED)
+    cv.button([x0, hy + 142, x0 + 150, hy + 172], "Get a free quote", 10.5)
+    cv.rr([x0 + 160, hy + 142, x0 + 280, hy + 172], 15, outline=LINE)
+    cv.t((x0 + 220, hy + 157), "Our services", 10.5, "SemiBold", fill=TEXT, anchor="mm")
+    sy = y1 - 104
+    svcs = [("Blocked drains", "CCTV & jetting"), ("Hot water", "Repairs & installs"), ("Gas fitting", "Leaks & appliances")]
+    cw = (x1 - x0 - 24) / 3
+    for i, (n, d) in enumerate(svcs):
+        bx = x0 + i * (cw + 12)
+        cv.rr([bx, sy, bx + cw, y1], 10, fill=PANEL2, outline=LINE)
+        cv.rr([bx + 12, sy + 12, bx + 44, sy + 44], 8, fill=BLUE + (60,))
+        cv.circle(bx + 28, sy + 28, 8, outline=ICE, width=2)
+        cv.t((bx + 54, sy + 15), n, 10, "SemiBold", fill=WHITE)
+        cv.t((bx + 54, sy + 31), d, 8.5, fill=MUTED)
+        cv.t((bx + 12, sy + 62), "Book online  →", 8.5, "SemiBold", fill=ICE)
+    # phone with quote form
+    s = cv.phone([730, 60, 920, 480])
+    sx0, sy0, sx1, sy1 = s
+    cv.t((sx0, sy0 + 2), "Get a free quote", 11, "Bold", fill=WHITE)
+    cv.t((sx0, sy0 + 20), "Reply within the hour", 7.5, fill=MUTED)
+    for i, lab in enumerate(["Name", "Suburb", "Mobile", "What's the job?"]):
+        yy = sy0 + 44 + i * 50
+        cv.t((sx0, yy), lab, 7.5, fill=MUTED)
+        cv.rr([sx0, yy + 13, sx1, yy + 39 + (14 if i == 3 else 0)], 7, fill=PANEL2, outline=LINE)
+    cv.button([sx0, sy1 - 34, sx1, sy1 - 6], "Send request", 9.5)
+    cv.save("tradie-after")
+
+
 def main():
     clinic()
     export_site()
     property_leads()
-    print("Wrote 3 mockups into assets/img/work/")
+    tradie_before()
+    tradie_after()
+    print("Wrote 5 mockups into assets/img/work/")
     return 0
 
 

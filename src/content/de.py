@@ -231,6 +231,13 @@ WORK = {
     ],
     "template_h2": "Was jede veröffentlichte Fallstudie enthalten wird",
     "template": ["Projektname und Branche", "Die Herausforderung in den Worten des Kunden", "Unsere Lösung und warum wir sie gewählt haben", "Eingesetzte Technologie", "Screenshots der gelieferten Arbeit", "Geprüfte Ergebnisse, mit Zustimmung des Kunden"],
+    "ba_h2": "Vorher und nachher: Website für einen Handwerksbetrieb",
+    "ba_kicker": "Konzeptarbeit",
+    "ba_before": "Vorher",
+    "ba_after": "Nachher",
+    "ba_alt_before": "Konzept: veraltete Website eines Installateurs mit kleiner Schrift, ohne klaren Anruf-Button und mit unübersichtlichem Layout",
+    "ba_alt_after": "Konzept: moderne Website eines Installateurs mit klarer Überschrift, Anruf-Button und kurzem Angebotsformular auf dem Smartphone",
+    "ba_note": "Konzeptarbeit zur Veranschaulichung unseres Vorgehens. Kein Kundenprojekt; der Firmenname ist erfunden.",
     "share_h2": "Sie haben ein ähnliches Projekt?",
 }
 

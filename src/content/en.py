@@ -232,6 +232,13 @@ WORK = {
     ],
     "template_h2": "What every published case study will include",
     "template": ["Project name and industry", "The business challenge in the client's words", "Our solution and why we chose it", "Technology used", "Screenshots of the delivered work", "Verified outcomes, with client permission"],
+    "ba_h2": "Before and after: a tradie website",
+    "ba_kicker": "Concept work",
+    "ba_before": "Before",
+    "ba_after": "After",
+    "ba_alt_before": "Concept: a dated plumber website with small text, no clear call button and a cluttered layout",
+    "ba_alt_after": "Concept: a modern plumber website with a clear headline, call button and quick quote form on mobile",
+    "ba_note": "Concept work created to show our approach. Not a client project; the business name is invented.",
     "share_h2": "Have a project like this?",
 }
 

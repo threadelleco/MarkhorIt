@@ -26,6 +26,7 @@ import config as CFG  # noqa: E402
 from i18n import UI  # noqa: E402
 from icons import icon, INDUSTRY_ICONS  # noqa: E402
 from content.photo_alt import ALT as PHOTO_ALT  # noqa: E402
+import content.en_australia as AU  # noqa: E402
 
 E = html.escape
 PH = CFG.is_placeholder
@@ -35,6 +36,8 @@ LEGAL_KEYS = ["privacy", "terms", "cookies", "legal-notice"]
 OLD_URLS = {"about.html": "about/", "services.html": "services/", "work.html": "work/",
             "contact.html": "contact/", "privacy.html": "privacy/", "terms.html": "terms/",
             "cookies.html": "cookies/"}
+# pages that exist in English only (Australia landing page, Australian spelling)
+EN_ONLY = {"australia/"}
 
 
 # ---------------------------------------------------------------------------
@@ -138,7 +141,7 @@ def head(ctx, title, desc, page, jsonld, noindex=False):
     ui = ctx.ui
     alts = ""
     if page is not None:
-        for l in LANGS:
+        for l in (["en"] if page in EN_ONLY else LANGS):
             alts += f'<link rel="alternate" hreflang="{UI[l]["locale"].split("_")[0]}" href="{ctx.abs(page, l)}">'
         alts += f'<link rel="alternate" hreflang="x-default" href="{ctx.abs(page, CFG.DEFAULT_LANG)}">'
         canon = f'<link rel="canonical" href="{ctx.abs(page)}">'
@@ -184,7 +187,7 @@ def lang_switch(ctx, page):
     items = ""
     for l in LANGS:
         cur = ' aria-current="true"' if l == ctx.lang else ""
-        target = ctx.u(page if page is not None else "", l)
+        target = ctx.u(page if page is not None and (page not in EN_ONLY or l == "en") else "", l)
         items += (f'<li><a href="{target}" hreflang="{l}" lang="{l}" data-lang="{l}"{cur}>'
                   f'{E(UI[l]["lang_name"])}</a></li>')
     return (f'<details class="lang"><summary aria-label="{E(ui["language"])}: {E(ui["lang_name"])}">'
@@ -211,7 +214,9 @@ def header(ctx, page, active):
             f'<div class="mega" id="mega-{ctx.lang}">{cols}<div class="all"><a class="link-ar" href="{ctx.u("services/")}">'
             f'{E(ui["all_services"])} {ar()}</a></div></div></li>')
     menu = (item("home", "") + item("about", "about/") + mega + item("work", "work/") +
-            item("industries", "industries/") + item("contact", "contact/") +
+            item("industries", "industries/") +
+            (f'<li><a href="{ctx.u("australia/")}"{" aria-current=\"page\"" if active == "australia" else ""}>{E(AU.AUSTRALIA["nav"])}</a></li>'
+             if ctx.lang == "en" else "") + item("contact", "contact/") +
             f'<li class="menu-cta"><a class="btn btn-primary on-dark" href="{book_href(ctx)}"{book_attrs()}>{E(ui["cta_book"])}</a></li>')
     return f'''<a class="skip" href="#main">{E(ui["skip"])}</a>
 <div class="lang-hint" id="lang-hint" hidden></div>
@@ -248,6 +253,8 @@ def footer(ctx, page):
     svc += f'<li><a href="{ctx.u("services/long-term-growth-partnership/")}">{E(ctx.svc("long-term-growth-partnership")["name"])}</a></li>'
     company = "".join(f'<li><a href="{ctx.u(p)}">{E(nav[k])}</a></li>' for k, p in
                       [("about", "about/"), ("work", "work/"), ("industries", "industries/"), ("contact", "contact/")])
+    if ctx.lang == "en":
+        company += f'<li><a href="{ctx.u("australia/")}">{E(AU.AUSTRALIA["nav"])}</a></li>'
     legal = "".join(f'<li><a href="{ctx.u(k + "/")}">{E(f[lk])}</a></li>' for k, lk in
                     [("privacy", "privacy"), ("terms", "terms"), ("cookies", "cookies"), ("legal-notice", "impressum")])
     social = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener me">{E(n)}</a></li>' for n, u in CFG.SOCIAL.items())
@@ -612,13 +619,71 @@ def render_about(ctx):
     return page_html(ctx, A["title"], A["desc"], "about/", "about", body, [org_ld(ctx), ld, about_ld])
 
 
+def before_after(ctx, T, hid=None):
+    """Before/after concept pair (tradie website). T holds the ba_* strings."""
+    fig = ""
+    for k, img in (("before", "tradie-before"), ("after", "tradie-after")):
+        fig += (f'<figure class="ba-item proj rv"><div class="art has-img"><img class="art-img" src="{ctx.a(f"assets/img/work/{img}.webp")}" '
+                f'alt="{E(T["ba_alt_" + k])}" width="960" height="540" loading="lazy" decoding="async">'
+                f'<span class="art-tag">{E(T["ba_" + k])}</span></div></figure>')
+    return (f'<section class="section white"><div class="wrap">{shead(T["ba_kicker"], T["ba_h2"], hid=hid)}'
+            f'<div class="grid g2 ba">{fig}</div><p class="demo-note" style="margin-top:16px">{E(T["ba_note"])}</p></div></section>')
+
+
 def render_work(ctx):
     C, ui, W = ctx.C, ctx.ui, ctx.C.WORK
     cr, ld = crumbs(ctx, [(ui["nav"]["work"], "work/")])
     body = page_hero(ctx, cr, W["kicker"], W["h1"], W["sub"])
     body += '<section class="section light"><div class="wrap"><div class="grid g3">' + "".join(project_card(ctx, p, tag="h2") for p in W["projects"]) + "</div></div></section>"
+    body += before_after(ctx, W)
     body += cta_band(ctx, W["share_h2"], ui["svc"]["cta_p"], dark_section=False)
     return page_html(ctx, W["title"], W["desc"], "work/", "work", body, [org_ld(ctx), ld])
+
+
+def ph_marker(label):
+    return f'<span class="ph">{icon("clock")}{E(label)}</span>'
+
+
+def render_australia(ctx):
+    A, ui = AU.AUSTRALIA, ctx.ui
+    cr, ld = crumbs(ctx, [(A["crumb"], "australia/")])
+    audit_href = ctx.u("contact/") + "?service=website#start"
+    btns = (f'<div class="cta-row"><a class="btn btn-primary on-dark" href="{audit_href}">{E(A["cta_audit"])} {ar()}</a>'
+            f'<a class="btn btn-ghost" href="{book_href(ctx)}"{book_attrs()}>{E(A["cta_call"])}</a></div>')
+    extra = f'<p class="au-tagline">{E(A["tagline"])}</p>'
+    body = page_hero(ctx, cr, A["kicker"], A["h1"], A["sub"], ctas=False, extra=extra + btns)
+    body += (f'<section class="section light"><div class="wrap">{shead(A["why_kicker"], A["why_h2"])}<div class="grid g4">' +
+             "".join(f'<div class="card rv"><span class="ic">{icon(w["ic"])}</span><h3>{E(w["t"])}</h3><p>{E(w["d"])}</p></div>' for w in A["why"]) +
+             "</div></div></section>")
+    body += (f'<section class="section dark" id="audit"><div class="wrap grid g2"><div class="rv">{shead(A["audit_kicker"], A["audit_h2"])}'
+             f'<p class="sub" style="margin-top:16px">{E(A["audit_p"])}</p><div class="cta-row" style="margin-top:24px">'
+             f'<a class="btn btn-primary on-dark" href="{audit_href}">{E(A["cta_audit"])} {ar()}</a></div></div>'
+             f'<div class="rv">{checks(A["audit_items"])}</div></div></section>')
+    plans = ""
+    for pl in A["plans"]:
+        price = AU.PRICES_AUD.get(pl["key"])
+        price_html = f'<p class="au-price">{E(price)}</p>' if price else f'<p class="au-price">{ph_marker(A["price_label"])}</p>'
+        plans += (f'<div class="card rv au-plan"><h3>{E(pl["name"])}</h3><p class="small-meta">{E(pl["for"])}</p>{price_html}'
+                  f'{checks(pl["items"])}</div>')
+    body += (f'<section class="section light"><div class="wrap">{shead(A["plans_kicker"], A["plans_h2"])}<div class="grid g3">{plans}</div>'
+             f'<p class="demo-note" style="margin-top:16px">{E(A["plans_note"])}</p></div></section>')
+    g = A["guarantee"].get(AU.GUARANTEE) if AU.GUARANTEE else None
+    g_html = f'<p class="sub">{E(g)}</p>' if g else (f'<p>{ph_marker(A["guarantee_label"])}</p>'
+                                                     f'<p class="sub" style="margin-top:12px">{E(A["guarantee"]["approval"])}</p>'
+                                                     f'<p class="sub" style="margin-top:8px">{E(A["guarantee"]["revisions"])}</p>')
+    d_html = f'<p class="au-price">{E(AU.FOUNDING_DISCOUNT)}</p>' if AU.FOUNDING_DISCOUNT else f'<p>{ph_marker(A["founding_label"])}</p>'
+    body += (f'<section class="section white"><div class="wrap grid g2">'
+             f'<div class="card rv"><p class="kicker">{E(A["guarantee_kicker"])}</p><h2 class="h3">{E(A["guarantee_h2"])}</h2>{g_html}</div>'
+             f'<div class="card rv"><p class="kicker">{E(A["founding_kicker"])}</p><h2 class="h3">{E(A["founding_h2"])}</h2>'
+             f'<p class="sub">{E(A["founding_p"])}</p>{d_html}</div></div></section>')
+    body += before_after(ctx, A)
+    body += f'<section class="section light"><div class="wrap">{shead("FAQ", A["faq_h2"])}{faq_block(A["faq"])}</div></section>'
+    body += (f'<section class="section light"><div class="wrap"><div class="cta-band rv"><h2>{E(A["cta_h2"])}</h2><p>{E(A["cta_p"])}</p>'
+             f'<div class="cta-row"><a class="btn btn-primary on-dark" href="{audit_href}">{E(A["cta_audit"])} {ar()}</a></div></div></div></section>')
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": A["h1"], "serviceType": "Website design for tradespeople",
+              "areaServed": {"@type": "Country", "name": "Australia"}, "provider": {"@id": f"{CFG.BASE_URL}/#org"},
+              "url": ctx.abs("australia/")}
+    return page_html(ctx, A["title"], A["desc"], "australia/", "australia", body, [org_ld(ctx), ld, faq_ld(A["faq"]), svc_ld])
 
 
 def render_industries(ctx):
@@ -756,7 +821,7 @@ def redirect_stub(target_rel, target_abs):
 # ---------------------------------------------------------------------------
 def all_pages():
     pages = ["", "about/", "services/"] + [f"services/{c}/" for c in ORDER] + [f"services/{s}/" for s in ALL_SLUGS]
-    pages += ["work/", "industries/", "contact/"] + [f"{k}/" for k in LEGAL_KEYS]
+    pages += ["work/", "industries/", "australia/", "contact/"] + [f"{k}/" for k in LEGAL_KEYS]
     return pages
 
 
@@ -765,6 +830,11 @@ def sitemap():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for p in all_pages():
+        if p in EN_ONLY:
+            out.append(f'<url><loc>{CFG.BASE_URL}/{p}</loc><lastmod>{today}</lastmod>'
+                       f'<xhtml:link rel="alternate" hreflang="en" href="{CFG.BASE_URL}/{p}"/>'
+                       f'<xhtml:link rel="alternate" hreflang="x-default" href="{CFG.BASE_URL}/{p}"/></url>')
+            continue
         for l in LANGS:
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{CFG.BASE_URL}/{lang_prefix(a)}{p}"/>' for a in LANGS)
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{CFG.BASE_URL}/{p}"/>'
@@ -785,6 +855,11 @@ def check():
         C = LANG_DATA[l][0]
         if PH(C.ABOUT.get("team_p", "")):
             todo.append(f"{l}: ABOUT team_p")
+    todo += [f"australia: AUD price ({k})" for k, v in AU.PRICES_AUD.items() if not v]
+    if not AU.FOUNDING_DISCOUNT:
+        todo.append("australia: founding client discount")
+    if not AU.GUARANTEE:
+        todo.append("australia: guarantee choice")
     missing = [l for l in CFG.LANGS if l not in LANGS]
     print("Still to confirm:" if todo else "No placeholders left.")
     for t in todo:
@@ -817,6 +892,8 @@ def build():
             P(f"services/{s}/", render_service, s)
         P("work/", render_work)
         P("industries/", render_industries)
+        if lang == "en":
+            P("australia/", render_australia)
         write(f"{lang_prefix(lang)}insights/index.html", redirect_stub("../", f"{CFG.BASE_URL}/{lang_prefix(lang)}"), manifest)
         P("contact/", render_contact)
         for k in LEGAL_KEYS:

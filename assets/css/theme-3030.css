@@ -238,3 +238,8 @@ html[lang="de"] .hero h1{font-size:clamp(2rem,.8rem + 3vw,3.6rem);overflow-wrap:
 .proj .art.has-img::before{content:none}
 .proj .art-img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover}
 .proj .art-tag{position:absolute;inset-block-start:10px;inset-inline-start:10px;padding:5px 10px;border-radius:999px;font:600 var(--fs-xs)/1 var(--font-body);color:#fff;background:rgba(5,8,20,.72);border:1px solid rgba(143,186,255,.4);backdrop-filter:blur(6px)}
+/* Australia page and before/after concept pair */
+.au-tagline{margin-top:var(--s-4);font:600 clamp(1.05rem,.9rem + .6vw,1.35rem)/1.4 var(--font-body);color:var(--x-ice,#8FBAFF)}
+.page-hero .au-tagline+.cta-row{margin-top:var(--s-6)}
+.au-plan .au-price{margin:var(--s-3) 0;font:700 1.6rem/1.2 var(--font-display,inherit);color:#fff}
+.ba-item{margin:0}
