@@ -30,7 +30,7 @@ from content.photo_alt import ALT as PHOTO_ALT  # noqa: E402
 E = html.escape
 PH = CFG.is_placeholder
 BASE_PATH = urllib.parse.urlparse(CFG.BASE_URL).path.rstrip("/") + "/"
-YEAR = date.today().year
+YEAR = max(date.today().year, 2027)  # owner asked for 2027 in the footer (31 Dec 2026)
 LEGAL_KEYS = ["privacy", "terms", "cookies", "legal-notice"]
 OLD_URLS = {"about.html": "about/", "services.html": "services/", "work.html": "work/",
             "contact.html": "contact/", "privacy.html": "privacy/", "terms.html": "terms/",
