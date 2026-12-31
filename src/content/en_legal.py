@@ -23,8 +23,8 @@ FORM_ROUTE = {
 
 PAGES = {
     "privacy": {
-        "title": "Privacy Policy | Markhor IT Solution",
-        "desc": "How Markhor IT Solution handles personal information on this website and when you contact us.",
+        "title": "Privacy Policy | Markhor IT",
+        "desc": "How Markhor IT handles personal information on this website and when you contact us.",
         "h1": "Privacy Policy",
         "intro": "This policy explains what personal information we collect through this website, why, and the choices you have.",
         "sections": [
@@ -76,8 +76,8 @@ PAGES = {
         ],
     },
     "terms": {
-        "title": "Terms of Use | Markhor IT Solution",
-        "desc": "The terms that apply when you use the Markhor IT Solution website, including information, liability and governing law.",
+        "title": "Terms of Use | Markhor IT",
+        "desc": "The terms that apply when you use the Markhor IT website, including information, liability and governing law.",
         "h1": "Terms of Use",
         "intro": "These terms apply to your use of this website. Projects are governed by a separate written proposal or agreement.",
         "sections": [
@@ -107,7 +107,7 @@ PAGES = {
         ],
     },
     "cookies": {
-        "title": "Cookie Policy | Markhor IT Solution",
+        "title": "Cookie Policy | Markhor IT",
         "desc": "This website uses no tracking cookies. Here is what is stored in your browser and why.",
         "h1": "Cookie Policy",
         "intro": "Short version: this website does not use cookies for tracking, analytics or advertising.",
@@ -127,8 +127,8 @@ PAGES = {
         ],
     },
     "legal-notice": {
-        "title": "Legal Notice | Markhor IT Solution",
-        "desc": "Legal notice and provider identification for the Markhor IT Solution website.",
+        "title": "Legal Notice | Markhor IT",
+        "desc": "Legal notice and provider identification for the Markhor IT website.",
         "h1": "Legal Notice",
         "intro": "Provider information for this website.",
         "sections": [

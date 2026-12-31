@@ -17,8 +17,8 @@ FORM_ROUTE = {
 
 PAGES = {
     "privacy": {
-        "title": "Datenschutzerklärung | Markhor IT Solution",
-        "desc": "Wie Markhor IT Solution personenbezogene Daten auf dieser Website und bei Ihrer Kontaktaufnahme verarbeitet.",
+        "title": "Datenschutzerklärung | Markhor IT",
+        "desc": "Wie Markhor IT personenbezogene Daten auf dieser Website und bei Ihrer Kontaktaufnahme verarbeitet.",
         "h1": "Datenschutzerklärung",
         "intro": "Diese Erklärung beschreibt, welche personenbezogenen Daten wir über diese Website erheben, warum wir das tun und welche Rechte Sie haben.",
         "sections": [
@@ -70,8 +70,8 @@ PAGES = {
         ],
     },
     "terms": {
-        "title": "Nutzungsbedingungen | Markhor IT Solution",
-        "desc": "Die Bedingungen für die Nutzung der Website von Markhor IT Solution, einschließlich Informationen, Haftung und anwendbarem Recht.",
+        "title": "Nutzungsbedingungen | Markhor IT",
+        "desc": "Die Bedingungen für die Nutzung der Website von Markhor IT, einschließlich Informationen, Haftung und anwendbarem Recht.",
         "h1": "Nutzungsbedingungen",
         "intro": "Diese Bedingungen gelten für die Nutzung dieser Website. Projekte werden durch ein gesondertes schriftliches Angebot oder einen Vertrag geregelt.",
         "sections": [
@@ -101,7 +101,7 @@ PAGES = {
         ],
     },
     "cookies": {
-        "title": "Cookie-Richtlinie | Markhor IT Solution",
+        "title": "Cookie-Richtlinie | Markhor IT",
         "desc": "Diese Website verwendet keine Tracking-Cookies. Hier steht, was in Ihrem Browser gespeichert wird und warum.",
         "h1": "Cookie-Richtlinie",
         "intro": "Kurz gesagt: Diese Website verwendet keine Cookies für Tracking, Analyse oder Werbung.",
@@ -121,8 +121,8 @@ PAGES = {
         ],
     },
     "legal-notice": {
-        "title": "Impressum | Markhor IT Solution",
-        "desc": "Impressum und Anbieterkennzeichnung der Website von Markhor IT Solution.",
+        "title": "Impressum | Markhor IT",
+        "desc": "Impressum und Anbieterkennzeichnung der Website von Markhor IT.",
         "h1": "Impressum",
         "intro": "Angaben zum Anbieter dieser Website.",
         "sections": [

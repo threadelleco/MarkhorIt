@@ -8,7 +8,7 @@ the site is published. `python3 src/build.py --check` lists what is left.
 # your own domain (for example "https://markhorit.com").
 BASE_URL = "https://threadelleco.github.io/MarkhorIt"
 
-BRAND = "Markhor IT Solution"
+BRAND = "Markhor IT"
 BRAND_SHORT = "MIT"
 
 # ---- Business details -------------------------------------------------------

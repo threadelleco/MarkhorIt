@@ -1,13 +1,13 @@
 """German copy. Mirrors the keys of en.py. Formal "Sie" throughout."""
 
 SITE = {
-    "title_suffix": "Markhor IT Solution",
+    "title_suffix": "Markhor IT",
     "tagline": "Technologie, Automatisierung und Wachstum für ambitionierte Unternehmen.",
-    "footer_about": "Markhor IT Solution entwickelt digitale Produkte, automatisiert Arbeit, die Teams ausbremst, und betreibt Marketing, das qualifizierte Kunden bringt – für Unternehmen weltweit.",
+    "footer_about": "Markhor IT entwickelt digitale Produkte, automatisiert Arbeit, die Teams ausbremst, und betreibt Marketing, das qualifizierte Kunden bringt – für Unternehmen weltweit.",
 }
 
 HOME = {
-    "title": "Markhor IT Solution | Web, KI-Automatisierung & Wachstum",
+    "title": "Markhor IT | Web, KI-Automatisierung & Wachstum",
     "desc": "Websites und Software, CRM- und KI-Automatisierung, Ads, SEO und Sichtbarkeit in KI-Suchen aus einer Hand. Jetzt kostenloses Strategiegespräch buchen.",
     "hero": {
         "kicker": "Partner für Technologie & Wachstum",
@@ -16,14 +16,14 @@ HOME = {
         "cta1": "Kostenloses Strategiegespräch buchen",
         "cta2": "Unsere Lösungen entdecken",
         "points": ["Kostenloses, unverbindliches Strategiegespräch", "Klarer Umfang und Angebot vor Projektstart", "Code, Daten und Konten gehören Ihnen"],
-        "diagram_label": "Wie Markhor IT Solution Website, CRM, Automatisierung, Anzeigen und Suche zu einem Wachstumssystem verbindet",
+        "diagram_label": "Wie Markhor IT Website, CRM, Automatisierung, Anzeigen und Suche zu einem Wachstumssystem verbindet",
         "nodes": ["Website", "CRM", "KI-Agenten", "Automatisierung", "Anzeigen", "SEO · GEO"],
         "core": "Ihr Wachstumssystem",
     },
     "intro": {
         "kicker": "Wer wir sind",
         "h2": "Ein Partner für Technologie, Systeme und Wachstum.",
-        "p": "Die meisten Unternehmen arbeiten mit einem Webentwickler, einem Automatisierungs-Freelancer und einer Marketingagentur, die nie miteinander sprechen. Markhor IT Solution bringt alle drei zusammen. Wir bauen die Plattform, verbinden die Tools dahinter und gewinnen die Kunden – so ist jeder Teil darauf ausgelegt, den nächsten zu stärken.",
+        "p": "Die meisten Unternehmen arbeiten mit einem Webentwickler, einem Automatisierungs-Freelancer und einer Marketingagentur, die nie miteinander sprechen. Markhor IT bringt alle drei zusammen. Wir bauen die Plattform, verbinden die Tools dahinter und gewinnen die Kunden – so ist jeder Teil darauf ausgelegt, den nächsten zu stärken.",
         "pillars": ["Build", "Automate", "Grow"],
     },
     "challenges": {
@@ -50,7 +50,7 @@ HOME = {
         "all": "Alle Leistungen ansehen",
     },
     "why": {
-        "kicker": "Warum Markhor IT Solution",
+        "kicker": "Warum Markhor IT",
         "h2": "Ausgerichtet auf Ihre Zahlen, nicht auf unsere Lieferobjekte.",
         "items": [
             {"t": "Strategie vor Software", "d": "Wir beginnen mit Ihren Zielen, Ihrem Funnel und Ihren Engpässen und empfehlen nur, was sie wirklich bewegt."},
@@ -102,7 +102,7 @@ HOME = {
 }
 
 FAQS = [
-    ("Was macht Markhor IT Solution?", "Wir entwickeln Websites, Onlineshops, Software und Apps; wir automatisieren Vertrieb und Abläufe mit CRM, Workflow-Automatisierung und KI-Agenten; und wir lassen Unternehmen wachsen – mit bezahlter Werbung, SEO, Content und Optimierung für KI-Suchen (AEO und GEO)."),
+    ("Was macht Markhor IT?", "Wir entwickeln Websites, Onlineshops, Software und Apps; wir automatisieren Vertrieb und Abläufe mit CRM, Workflow-Automatisierung und KI-Agenten; und wir lassen Unternehmen wachsen – mit bezahlter Werbung, SEO, Content und Optimierung für KI-Suchen (AEO und GEO)."),
     ("Arbeiten Sie auch mit Unternehmen im Ausland?", "Ja. Wir arbeiten remote mit Unternehmen weltweit, planen Termine in Ihrer Zeitzone, und diese Website gibt es auf Englisch, Deutsch und Urdu."),
     ("Was kostet ein Projekt?", "Das hängt vom Umfang ab. Nach dem Strategiegespräch erhalten Sie ein schriftliches Angebot mit klarem Umfang und Preis, bevor die Arbeit beginnt. Feste Preise veröffentlichen wir nicht, weil kein Unternehmen genau dasselbe braucht."),
     ("Wie lange dauert ein Projekt?", "Eine Unternehmenswebsite dauert meist einige Wochen; Automatisierungen und KI-Agenten oft ähnlich lange; größere Software liefern wir in Phasen. Ihr Angebot enthält einen Zeitplan mit Meilensteinen."),
@@ -117,8 +117,8 @@ CATEGORIES = {
         "label": "Technologie & Entwicklung",
         "tagline": "Websites, Shops, Software und Apps, die Leistung bringen.",
         "desc": "Schnelle, sichere und konversionsstarke digitale Produkte – von der Unternehmenswebsite bis zur individuellen Software, auf die sich Ihr Team täglich verlässt.",
-        "title": "Web-, Software- & App-Entwicklung | Markhor IT Solution",
-        "metadesc": "Website-, Onlineshop-, Web-App-, Mobile-App- und Softwareentwicklung von Markhor IT Solution. Schnell, sicher und auf Konversion ausgelegt.",
+        "title": "Web-, Software- & App-Entwicklung | Markhor IT",
+        "metadesc": "Website-, Onlineshop-, Web-App-, Mobile-App- und Softwareentwicklung von Markhor IT. Schnell, sicher und auf Konversion ausgelegt.",
         "h1": "Technologie und Entwicklung, die Besucher zu Kunden macht",
     },
     "automate": {
@@ -126,7 +126,7 @@ CATEGORIES = {
         "label": "Unternehmensautomatisierung",
         "tagline": "CRM, Workflows und KI-Agenten, die Handarbeit überflüssig machen.",
         "desc": "Verbinden Sie Ihre Tools, erfassen Sie jeden Lead und lassen Sie Automatisierung und KI-Agenten wiederkehrende Aufgaben rund um die Uhr erledigen.",
-        "title": "Automatisierung, CRM & KI-Agenten | Markhor IT Solution",
+        "title": "Automatisierung, CRM & KI-Agenten | Markhor IT",
         "metadesc": "GoHighLevel-CRM-Automatisierung, CRM-Einrichtung, KI-Agenten, Sales Funnels und Workflow-Automatisierung. Jeden Lead erfassen, jede Woche Stunden sparen.",
         "h1": "Automatisierung, die jeden Lead erfasst und Ihrem Team Stunden spart",
     },
@@ -135,15 +135,15 @@ CATEGORIES = {
         "label": "Digitales Marketing & SEO",
         "tagline": "Anzeigen, SEO und KI-Sichtbarkeit, die qualifizierte Kunden bringen.",
         "desc": "Bezahlte Werbung, Suchmaschinenoptimierung und Content, die die richtige Zielgruppe anziehen – und Berichte, die zeigen, was funktioniert.",
-        "title": "Digitales Marketing, Ads & SEO | Markhor IT Solution",
-        "metadesc": "Meta-, Google- und TikTok-Ads, SEO, Local SEO, Content-Marketing sowie AEO/GEO von Markhor IT Solution. Marketing für qualifizierte Leads.",
+        "title": "Digitales Marketing, Ads & SEO | Markhor IT",
+        "metadesc": "Meta-, Google- und TikTok-Ads, SEO, Local SEO, Content-Marketing sowie AEO/GEO von Markhor IT. Marketing für qualifizierte Leads.",
         "h1": "Digitales Marketing und SEO, ausgerichtet auf qualifizierte Leads",
     },
 }
 
 SERVICES_HUB = {
-    "title": "Leistungen: Build, Automate & Grow | Markhor IT Solution",
-    "desc": "Leistungen von Markhor IT Solution: Web- und Softwareentwicklung, CRM- und KI-Automatisierung, Ads, SEO, AEO/GEO und langfristige Wachstumspartnerschaften.",
+    "title": "Leistungen: Build, Automate & Grow | Markhor IT",
+    "desc": "Leistungen von Markhor IT: Web- und Softwareentwicklung, CRM- und KI-Automatisierung, Ads, SEO, AEO/GEO und langfristige Wachstumspartnerschaften.",
     "kicker": "Leistungen",
     "h1": "Alles, was Sie zum Bauen, Automatisieren und Wachsen brauchen",
     "sub": "Wählen Sie eine einzelne Leistung oder kombinieren Sie mehrere zu einem vernetzten System.",
@@ -166,8 +166,8 @@ PROCESS = [
 ]
 
 INDUSTRIES = {
-    "title": "Branchen, für die wir arbeiten | Markhor IT Solution",
-    "desc": "Markhor IT Solution hilft Dienstleistern, Praxen, Immobilien, E-Commerce, Bildung, Gastgewerbe, Startups und B2B-Unternehmen, mehr Kunden zu gewinnen.",
+    "title": "Branchen, für die wir arbeiten | Markhor IT",
+    "desc": "Markhor IT hilft Dienstleistern, Praxen, Immobilien, E-Commerce, Bildung, Gastgewerbe, Startups und B2B-Unternehmen, mehr Kunden zu gewinnen.",
     "kicker": "Branchen",
     "h1": "Lösungen, die darauf zugeschnitten sind, wie Ihre Branche Kunden gewinnt",
     "sub": "Die Tools ähneln sich über Branchen hinweg, die Customer Journey nicht. Wir beginnen damit, wie Ihre Kunden entscheiden, und bauen Website, Automatisierung und Marketing darum herum.",
@@ -184,11 +184,11 @@ INDUSTRIES = {
 }
 
 ABOUT = {
-    "title": "Über Markhor IT Solution | Partner für Technologie & Wachstum",
-    "desc": "Markhor IT Solution ist Partner für Technologie und Wachstum und verbindet Entwicklung, Automatisierung und digitales Marketing für Unternehmen weltweit.",
+    "title": "Über Markhor IT | Partner für Technologie & Wachstum",
+    "desc": "Markhor IT ist Partner für Technologie und Wachstum und verbindet Entwicklung, Automatisierung und digitales Marketing für Unternehmen weltweit.",
     "kicker": "Über uns",
     "h1": "Wir bauen Technologie, Systeme und Marketing für wachsende Unternehmen.",
-    "sub": "Markhor IT Solution ist für Unternehmerinnen und Unternehmer da, die es leid sind, getrennte Entwickler, Freelancer und Agenturen zu koordinieren. Wir vereinen Build, Automate und Grow unter einem Dach.",
+    "sub": "Markhor IT ist für Unternehmerinnen und Unternehmer da, die es leid sind, getrennte Entwickler, Freelancer und Agenturen zu koordinieren. Wir vereinen Build, Automate und Grow unter einem Dach.",
     "name_h2": "Warum „Markhor“?",
     "name_p": "Der Markhor ist eine wilde Bergziege, bekannt dafür, Gelände zu erklimmen, an dem andere scheitern. Er steht für unsere Arbeitsweise: trittsicher, widerstandsfähig und darauf fokussiert, unsere Kunden Schritt für Schritt höher zu bringen.",
     "mission_h2": "Woran wir glauben",
@@ -205,8 +205,8 @@ ABOUT = {
 }
 
 WORK = {
-    "title": "Unsere Arbeit & Vorgehensweise | Markhor IT Solution",
-    "desc": "So geht Markhor IT Solution Website-, Automatisierungs- und Wachstumsprojekte an. Demonstrationskonzepte zeigen unseren Prozess und unsere Leistungen.",
+    "title": "Unsere Arbeit & Vorgehensweise | Markhor IT",
+    "desc": "So geht Markhor IT Website-, Automatisierungs- und Wachstumsprojekte an. Demonstrationskonzepte zeigen unseren Prozess und unsere Leistungen.",
     "kicker": "Unsere Arbeit",
     "h1": "Wie wir aus Geschäftsproblemen funktionierende Systeme machen",
     "sub": "Veröffentlichte Fallstudien bereiten wir mit Zustimmung unserer Kunden vor. Bis dahin zeigen diese Demonstrationsprojekte, wie wir typische Herausforderungen angehen und was wir liefern.",
@@ -235,7 +235,7 @@ WORK = {
 
 INSIGHTS = {
     "title": "Insights: Web, Automatisierung, SEO & KI-Suche | Markhor IT",
-    "desc": "Praxisnahe Leitfäden von Markhor IT Solution zu Websites, CRM- und KI-Automatisierung, bezahlter Werbung, SEO, AEO und GEO.",
+    "desc": "Praxisnahe Leitfäden von Markhor IT zu Websites, CRM- und KI-Automatisierung, bezahlter Werbung, SEO, AEO und GEO.",
     "kicker": "Insights",
     "h1": "Praxisnahes Denken zu Technologie, Automatisierung und Wachstum",
     "sub": "Leitfäden und Einschätzungen für Unternehmer und Marketingverantwortliche, nicht für andere Entwickler. Unsere ersten Artikel entstehen gerade.",
@@ -252,8 +252,8 @@ INSIGHTS = {
 }
 
 CONTACT = {
-    "title": "Kontakt | Kostenloses Strategiegespräch | Markhor IT Solution",
-    "desc": "Erzählen Sie Markhor IT Solution von Ihrem Projekt und buchen Sie ein kostenloses Strategiegespräch zu Web, Automatisierung, KI-Agenten, Ads oder SEO.",
+    "title": "Kontakt | Kostenloses Strategiegespräch | Markhor IT",
+    "desc": "Erzählen Sie Markhor IT von Ihrem Projekt und buchen Sie ein kostenloses Strategiegespräch zu Web, Automatisierung, KI-Agenten, Ads oder SEO.",
     "kicker": "Kontakt",
     "h1": "Sagen Sie uns, wo Ihr Unternehmen hin soll.",
     "sub": "Teilen Sie uns ein paar Details mit – wir antworten mit nächsten Schritten und Terminvorschlägen für ein kostenloses Strategiegespräch.",
@@ -263,4 +263,4 @@ CONTACT = {
     "next": ["Wir lesen Ihre Nachricht und sehen uns Ihre aktuelle Website oder Ausgangslage an.", "Wir antworten per E-Mail mit Rückfragen oder Terminvorschlägen.", "Im Gespräch klären wir Ziele, und Sie erhalten ein schriftliches Angebot."],
 }
 
-NOTFOUND = {"title": "Seite nicht gefunden | Markhor IT Solution", "h1": "Diese Seite gibt es nicht.", "p": "Der Link ist vielleicht veraltet oder falsch geschrieben. Diese Seiten helfen weiter:"}
+NOTFOUND = {"title": "Seite nicht gefunden | Markhor IT", "h1": "Diese Seite gibt es nicht.", "p": "Der Link ist vielleicht veraltet oder falsch geschrieben. Diese Seiten helfen weiter:"}

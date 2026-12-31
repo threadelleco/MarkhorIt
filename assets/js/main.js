@@ -1,4 +1,4 @@
-/* Markhor IT Solution: site behaviour. No external libraries, no tracking. */
+/* Markhor IT: site behaviour. No external libraries, no tracking. */
 (function () {
   "use strict";
   window.MK_READY = true;

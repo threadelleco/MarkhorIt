@@ -1,6 +1,6 @@
-# Markhor IT Solution website
+# Markhor IT website
 
-Static multilingual website for **Markhor IT Solution** (MIT): Build (web, e-commerce, software, apps), Automate (CRM, AI automation, AI agents, funnels) and Grow (ads, SEO/AEO/GEO, content, long-term growth partnership).
+Static multilingual website for **Markhor IT** (MIT): Build (web, e-commerce, software, apps), Automate (CRM, AI automation, AI agents, funnels) and Grow (ads, SEO/AEO/GEO, content, long-term growth partnership).
 
 Hosted on GitHub Pages. No server, no tracking, no cookies.
 
