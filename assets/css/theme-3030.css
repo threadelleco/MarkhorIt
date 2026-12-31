@@ -243,3 +243,4 @@ html[lang="de"] .hero h1{font-size:clamp(2rem,.8rem + 3vw,3.6rem);overflow-wrap:
 .page-hero .au-tagline+.cta-row{margin-top:var(--s-6)}
 .au-plan .au-price{margin:var(--s-3) 0;font:700 1.6rem/1.2 var(--font-display,inherit);color:#fff}
 .ba-item{margin:0}
+.card>.kicker+h2.h3{margin:8px 0 14px}
