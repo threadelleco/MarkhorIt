@@ -480,9 +480,10 @@ def project_card(ctx, p, short=False, tag="h3"):
     W, ui = ctx.C.WORK, ctx.ui
     lb = W["labels"]
     tech = "".join(f'<li class="chip">{E(t)}</li>' for t in p["tech"])
-    cat = ctx.C.CATEGORIES[p["cat"]]
-    art = (f'<div class="art" aria-hidden="true"><span class="art-ic">{icon({"build": "code", "automate": "flow", "grow": "chart"}[p["cat"]])}</span>'
-           f'<span class="art-l">{E(cat["name"])}</span></div>')
+    # concept screen mockups drawn by src/make_work_mockups.py
+    shot = {"automate": "clinic-booking", "build": "export-website", "grow": "property-leads"}[p["cat"]]
+    art = (f'<div class="art has-img" aria-hidden="true"><img class="art-img" src="{ctx.a(f"assets/img/work/{shot}.webp")}" alt="" '
+           f'width="960" height="540" loading="lazy" decoding="async"><span class="art-tag">{E(W["concept_tag"])}</span></div>')
     rows = (f'<div><dt>{E(lb["challenge"])}</dt><dd>{E(p["challenge"])}</dd></div>'
             f'<div><dt>{E(lb["solution"])}</dt><dd>{E(p["solution"])}</dd></div>')
     if not short:

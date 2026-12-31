@@ -211,6 +211,7 @@ WORK = {
     "h1": "Wie wir aus Geschäftsproblemen funktionierende Systeme machen",
     "sub": "Veröffentlichte Fallstudien bereiten wir mit Zustimmung unserer Kunden vor. Bis dahin zeigen diese Demonstrationsprojekte, wie wir typische Herausforderungen angehen und was wir liefern.",
     "demo_badge": "Demonstrationsprojekt",
+    "concept_tag": "Konzept",
     "demo_note": "Konzept zur Veranschaulichung unseres Vorgehens. Kein Kundenprojekt; es werden keine Ergebnisse behauptet.",
     "labels": {"industry": "Branche", "challenge": "Herausforderung", "solution": "Unsere Lösung", "tech": "Technologie", "outcome": "Ergebnis"},
     "outcome_demo": "Ergebnisse veröffentlichen wir nur für echte Projekte, mit Zustimmung des Kunden und mit geprüften Daten.",

@@ -212,6 +212,7 @@ WORK = {
     "h1": "How we turn business problems into working systems",
     "sub": "We are preparing published case studies with client permission. In the meantime, these demonstration projects show how we approach typical challenges and what we deliver.",
     "demo_badge": "Demonstration project",
+    "concept_tag": "Concept",
     "demo_note": "Concept created to show our approach. Not a client project; no results are claimed.",
     "labels": {"industry": "Industry", "challenge": "Business challenge", "solution": "Our solution", "tech": "Technology", "outcome": "Outcome"},
     "outcome_demo": "Outcomes are published only for real projects, with client permission and verified data.",
