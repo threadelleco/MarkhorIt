@@ -6,7 +6,7 @@ the site is published. `python3 src/build.py --check` lists what is left.
 
 # Public address of the site, no trailing slash. Change this when you move to
 # your own domain (for example "https://markhorit.com").
-BASE_URL = "https://markhotit.com"
+BASE_URL = "https://markhorit.com"
 
 # Where the site is hosted: "cloudflare" (Cloudflare Pages, uses a _redirects
 # file for old addresses) or "github" (GitHub Pages, uses small redirect pages).

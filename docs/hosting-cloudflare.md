@@ -1,7 +1,7 @@
 # Hosting on Cloudflare Pages
 
 Branch `cloudflare` is built for Cloudflare Pages and the custom domain set in
-`src/config.py` (`BASE_URL`, currently `https://markhotit.com`). `main` stays
+`src/config.py` (`BASE_URL`, currently `https://markhorit.com`). `main` stays
 the GitHub Pages version.
 
 ## First deploy
