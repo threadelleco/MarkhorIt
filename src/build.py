@@ -745,9 +745,9 @@ def redirect_stub(target_rel, target_abs):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Moved</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{target_abs}">
-<meta http-equiv="refresh" content="0; url={target_rel}">
-<script>location.replace("{target_rel}"+location.hash)</script></head>
-<body><p>This page has moved: <a href="{target_rel}">{target_abs}</a></p></body></html>
+<meta http-equiv="refresh" content="0; url={target_abs}">
+<script>location.replace("{target_abs}"+location.hash)</script></head>
+<body><p>This page has moved: <a href="{target_abs}">{target_abs}</a></p></body></html>
 '''
 
 
