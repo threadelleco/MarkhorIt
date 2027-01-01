@@ -18,7 +18,7 @@ BRAND_SHORT = "MIT"
 # ---- Business details -------------------------------------------------------
 # Leave a value as None to hide it on the site. Strings that start with
 # "PLACEHOLDER" are shown with a visible "to be confirmed" label.
-EMAIL = "andrewjhon831@gmail.com"              # shown on the site; the form sends enquiries here
+EMAIL = "andrew@markhorit.com"              # shown on the site; the form sends enquiries here
 PHONE = None                                   # e.g. "+92 300 0000000" (shown and used for tel: links)
 WHATSAPP = None                                # digits only with country code, e.g. "923000000000"
 LOCATION = "First Floor, ARK Business Center, Block C Faisal Town, Islamabad, 44000, Pakistan"  # shown on contact page and footer
