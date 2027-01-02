@@ -245,3 +245,5 @@ html[lang="de"] .hero h1{font-size:clamp(2rem,.8rem + 3vw,3.6rem);overflow-wrap:
 .post-card{display:flex;flex-direction:column;gap:8px}
 .post-meta{margin-top:var(--s-4);color:var(--gray-300);font-size:.95rem}
 .prose .post-outro{margin-top:var(--s-6);font-weight:500;color:var(--text,#F3F6FF)}
+/* laptop widths: tighter menu spacing so the Blog link fits */
+@media (min-width:1241px) and (max-width:1500px){.menu a,.menu button.mlink{padding-inline:9px}.nav{gap:var(--s-4)}}
