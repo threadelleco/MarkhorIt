@@ -51,6 +51,7 @@ def load_lang(lang):
 
 
 LANG_DATA = {l: d for l in CFG.LANGS if (d := load_lang(l))}
+BLOG_DATA = {l: importlib.import_module(f"content.{l}_blog") for l in LANG_DATA}
 LANGS = list(LANG_DATA)
 EN_S = LANG_DATA["en"][1]
 ORDER = EN_S.ORDER
@@ -211,7 +212,7 @@ def header(ctx, page, active):
             f'<div class="mega" id="mega-{ctx.lang}">{cols}<div class="all"><a class="link-ar" href="{ctx.u("services/")}">'
             f'{E(ui["all_services"])} {ar()}</a></div></div></li>')
     menu = (item("home", "") + item("about", "about/") + mega + item("work", "work/") +
-            item("industries", "industries/") + item("contact", "contact/") +
+            item("industries", "industries/") + item("blog", "blog/") + item("contact", "contact/") +
             f'<li class="menu-cta"><a class="btn btn-primary on-dark" href="{book_href(ctx)}"{book_attrs()}>{E(ui["cta_book"])}</a></li>')
     return f'''<a class="skip" href="#main">{E(ui["skip"])}</a>
 <div class="lang-hint" id="lang-hint" hidden></div>
@@ -247,7 +248,8 @@ def footer(ctx, page):
     svc = "".join(f'<li><a href="{ctx.u(f"services/{c}/")}">{E(C.CATEGORIES[c]["name"])}: {E(C.CATEGORIES[c]["label"])}</a></li>' for c in ORDER)
     svc += f'<li><a href="{ctx.u("services/long-term-growth-partnership/")}">{E(ctx.svc("long-term-growth-partnership")["name"])}</a></li>'
     company = "".join(f'<li><a href="{ctx.u(p)}">{E(nav[k])}</a></li>' for k, p in
-                      [("about", "about/"), ("work", "work/"), ("industries", "industries/"), ("contact", "contact/")])
+                      [("about", "about/"), ("work", "work/"), ("industries", "industries/"), ("blog", "blog/"),
+                       ("careers", "careers/"), ("contact", "contact/")])
     legal = "".join(f'<li><a href="{ctx.u(k + "/")}">{E(f[lk])}</a></li>' for k, lk in
                     [("privacy", "privacy"), ("terms", "terms"), ("cookies", "cookies"), ("legal-notice", "impressum")])
     social = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener me">{E(n)}</a></li>' for n, u in CFG.SOCIAL.items())
@@ -636,6 +638,73 @@ def render_industries(ctx):
     return page_html(ctx, I["title"], I["desc"], "industries/", "industries", body, [org_ld(ctx), ld])
 
 
+def post_url(p):
+    return f"blog/{p['slug']}/"
+
+
+def render_blog(ctx):
+    B = BLOG_DATA[ctx.lang]
+    T = B.BLOG
+    cr, ld = crumbs(ctx, [(ctx.ui["nav"]["blog"], "blog/")])
+    body = page_hero(ctx, cr, T["kicker"], T["h1"], T["sub"], ctas=False)
+    cards = ""
+    for p in B.POSTS:
+        cards += (f'<article class="card rv post-card"><span class="ic">{icon(p["ic"])}</span>'
+                  f'<p class="small-meta"><time datetime="{p["date"]}">{E(p["date_label"])}</time> · {p["mins"]} {E(T["min"])}</p>'
+                  f'<h2 class="h3"><a href="{ctx.u(post_url(p))}">{E(p["title"])}</a></h2><p>{E(p["desc"])}</p>'
+                  f'<a class="link-ar" href="{ctx.u(post_url(p))}" aria-hidden="true" tabindex="-1">{E(T["read"])} {ar()}</a></article>')
+    body += f'<section class="section light"><div class="wrap"><div class="grid g3">{cards}</div></div></section>'
+    body += cta_band(ctx, T["cta_h2"], T["cta_p"], dark_section=False)
+    blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": T["title"], "url": ctx.abs("blog/"),
+               "inLanguage": ctx.ui["locale"].replace("_", "-"), "publisher": {"@id": f"{CFG.BASE_URL}/#org"},
+               "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": ctx.abs(post_url(p)), "datePublished": p["date"]} for p in B.POSTS]}
+    return page_html(ctx, T["title"], T["desc"], "blog/", "blog", body, [org_ld(ctx), ld, blog_ld])
+
+
+def render_post(ctx, slug):
+    B = BLOG_DATA[ctx.lang]
+    T = B.BLOG
+    p = next(x for x in B.POSTS if x["slug"] == slug)
+    page = post_url(p)
+    cr, ld = crumbs(ctx, [(ctx.ui["nav"]["blog"], "blog/"), (p["title"], page)])
+    meta = f'<time datetime="{p["date"]}">{E(p["date_label"])}</time> · {p["mins"]} {E(T["min"])} · {E(T["by"])}'
+    body = page_hero(ctx, cr, None, p["title"], p["intro"], ctas=False, extra=f'<p class="post-meta">{meta}</p>')
+    inner = ""
+    for h, blocks in p["sections"]:
+        inner += f"<h2>{E(h)}</h2>"
+        for b in blocks:
+            inner += ("<ul>" + "".join(f"<li>{E(x)}</li>" for x in b) + "</ul>") if isinstance(b, list) else f"<p>{E(b)}</p>"
+    inner += f'<p class="post-outro">{E(p["outro"])}</p>'
+    inner += f'<p style="margin-top:32px"><a class="link-ar" href="{ctx.u("blog/")}">{E(T["back"])} {ar()}</a></p>'
+    body += f'<section class="section white"><div class="wrap"><article class="prose">{inner}</article></div></section>'
+    body += cta_band(ctx, T["cta_h2"], T["cta_p"], dark_section=False)
+    title = f'{p["title"]} | {CFG.BRAND}'
+    if len(title) > 65:
+        title = p["title"]
+    post_ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+               "datePublished": p["date"], "dateModified": p["date"], "inLanguage": ctx.ui["locale"].replace("_", "-"),
+               "author": {"@type": "Organization", "name": CFG.BRAND, "url": f"{CFG.BASE_URL}/"},
+               "publisher": {"@id": f"{CFG.BASE_URL}/#org"}, "mainEntityOfPage": ctx.abs(page)}
+    return page_html(ctx, title, p["desc"], page, "blog", body, [org_ld(ctx), ld, post_ld])
+
+
+def render_careers(ctx):
+    K = BLOG_DATA[ctx.lang].CAREERS
+    cr, ld = crumbs(ctx, [(ctx.ui["nav"]["careers"], "careers/")])
+    mail = f'mailto:{CFG.EMAIL}?subject={urllib.parse.quote(K["mail_subject"])}'
+    btn = f'<div class="cta-row"><a class="btn btn-primary on-dark" href="{E(mail)}">{E(K["apply_btn"])} {ar()}</a></div>'
+    body = page_hero(ctx, cr, K["kicker"], K["h1"], K["sub"], ctas=False, extra=btn)
+    body += (f'<section class="section light"><div class="wrap">{shead(K["kicker"], K["areas_h2"])}<div class="grid g4">' +
+             "".join(f'<div class="card rv"><span class="ic">{icon(a["ic"])}</span><h3>{E(a["t"])}</h3><p>{E(a["d"])}</p></div>' for a in K["areas"]) +
+             "</div></div></section>")
+    body += (f'<section class="section white"><div class="wrap grid g2">'
+             f'<div class="card rv"><h2 class="h3">{E(K["open_h2"])}</h2><p class="sub" style="margin-top:12px">{E(K["open_p"])}</p></div>'
+             f'<div class="card rv"><h2 class="h3">{E(K["look_h2"])}</h2>{checks(K["look"])}</div></div></section>')
+    body += (f'<section class="section light"><div class="wrap"><div class="cta-band rv"><h2>{E(K["apply_h2"])}</h2><p>{E(K["apply_p"])}</p>'
+             f'<p class="ltr" dir="ltr" style="margin-top:12px"><a href="{E(mail)}">{E(CFG.EMAIL)}</a></p>{btn}</div></div></section>')
+    return page_html(ctx, K["title"], K["desc"], "careers/", "careers", body, [org_ld(ctx), ld])
+
+
 def form_html(ctx):
     f, ui = ctx.ui["form"], ctx.ui
     mode = "endpoint" if CFG.FORM_ENDPOINT else ("mailto" if CFG.EMAIL and not PH(CFG.EMAIL) else "setup")
@@ -756,7 +825,7 @@ def redirect_stub(target_rel, target_abs):
 # ---------------------------------------------------------------------------
 def all_pages():
     pages = ["", "about/", "services/"] + [f"services/{c}/" for c in ORDER] + [f"services/{s}/" for s in ALL_SLUGS]
-    pages += ["work/", "industries/", "contact/"] + [f"{k}/" for k in LEGAL_KEYS]
+    pages += ["work/", "industries/", "blog/"] + [post_url(p) for p in BLOG_DATA["en"].POSTS] + ["careers/", "contact/"] + [f"{k}/" for k in LEGAL_KEYS]
     return pages
 
 
@@ -817,6 +886,10 @@ def build():
             P(f"services/{s}/", render_service, s)
         P("work/", render_work)
         P("industries/", render_industries)
+        P("blog/", render_blog)
+        for p in BLOG_DATA[lang].POSTS:
+            P(post_url(p), render_post, p["slug"])
+        P("careers/", render_careers)
         write(f"{lang_prefix(lang)}insights/index.html", redirect_stub("../", f"{CFG.BASE_URL}/{lang_prefix(lang)}"), manifest)
         P("contact/", render_contact)
         for k in LEGAL_KEYS:

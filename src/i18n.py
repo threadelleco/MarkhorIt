@@ -3,7 +3,7 @@
 UI = {
 "en": {
     "lang_name": "English", "dir": "ltr", "locale": "en_US",
-    "nav": {"home": "Home", "about": "About", "services": "Services", "work": "Our Work", "industries": "Industries", "insights": "Insights", "contact": "Contact"},
+    "nav": {"home": "Home", "about": "About", "services": "Services", "work": "Our Work", "industries": "Industries", "insights": "Insights", "blog": "Blog", "careers": "Careers", "contact": "Contact"},
     "cta_book": "Book a Strategy Call", "cta_book_free": "Book a Free Strategy Call", "cta_explore": "Explore Our Solutions",
     "skip": "Skip to content", "menu_open": "Open menu", "menu_close": "Close menu", "language": "Language",
     "all_services": "All services", "view": "View", "learn_more": "Learn more", "explore": "Explore", "home": "Home",
@@ -33,7 +33,7 @@ UI = {
 },
 "de": {
     "lang_name": "Deutsch", "dir": "ltr", "locale": "de_DE",
-    "nav": {"home": "Start", "about": "Über uns", "services": "Leistungen", "work": "Projekte", "industries": "Branchen", "insights": "Insights", "contact": "Kontakt"},
+    "nav": {"home": "Start", "about": "Über uns", "services": "Leistungen", "work": "Projekte", "industries": "Branchen", "insights": "Insights", "blog": "Blog", "careers": "Karriere", "contact": "Kontakt"},
     "cta_book": "Strategiegespräch buchen", "cta_book_free": "Kostenloses Strategiegespräch buchen", "cta_explore": "Lösungen entdecken",
     "skip": "Zum Inhalt springen", "menu_open": "Menü öffnen", "menu_close": "Menü schließen", "language": "Sprache",
     "all_services": "Alle Leistungen", "view": "Ansehen", "learn_more": "Mehr erfahren", "explore": "Entdecken", "home": "Start",
@@ -63,7 +63,7 @@ UI = {
 },
 "ur": {
     "lang_name": "اردو", "dir": "rtl", "locale": "ur_PK",
-    "nav": {"home": "ہوم", "about": "ہمارے بارے میں", "services": "خدمات", "work": "ہمارا کام", "industries": "صنعتیں", "insights": "بصیرت", "contact": "رابطہ"},
+    "nav": {"home": "ہوم", "about": "ہمارے بارے میں", "services": "خدمات", "work": "ہمارا کام", "industries": "صنعتیں", "insights": "بصیرت", "blog": "بلاگ", "careers": "کیریئرز", "contact": "رابطہ"},
     "cta_book": "اسٹریٹیجی کال بُک کریں", "cta_book_free": "مفت اسٹریٹیجی کال بُک کریں", "cta_explore": "ہمارے حل دیکھیں",
     "skip": "مواد پر جائیں", "menu_open": "مینو کھولیں", "menu_close": "مینو بند کریں", "language": "زبان",
     "all_services": "تمام خدمات", "view": "دیکھیں", "learn_more": "مزید جانیں", "explore": "دیکھیں", "home": "ہوم",
